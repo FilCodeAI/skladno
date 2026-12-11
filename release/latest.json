@@ -5,8 +5,8 @@
   "files": {
     "windows": {
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe",
-      "sha256": "941a39976c78b25b808e790989d827b6448d108d8766f7f4610929c21efaf651",
-      "size": 14160000
+      "sha256": "32196f0e17cc1d74d7a67210b2da7bf8e23f2c3df8dfd4ecc8d7504acb8da290",
+      "size": 14159668
     }
   }
 }
