@@ -11,7 +11,7 @@
 | `predzashchita-skladno.pptx` | презентация предзащиты, 7 слайдов, тема Sticker Pop | показывать со сцены; текст выступления — в заметках докладчика |
 | `release/` | папка готовых сборок | отсюда скачивать программу |
 | `release/windows/Skladno.exe` | программа для Windows 10/11, 13,5 МБ | запустить и нажимать `Ctrl+Alt+Shift+Space` |
-| `release/macos/Skladno-macos-universal2.zip` | архив с `Skladno.app` для Intel и Apple Silicon, macOS 11+, включая 27 | распаковать, перетащить в «Программы» |
+| `release/macos/Skladno-macos-universal2.zip` | архив с `Skladno.app` для Intel и Apple Silicon, macOS 12+, включая 27, 26,6 МБ | распаковать, перетащить в «Программы», запустить через `Start.command` |
 | `release/android/skladno-1.0.apk` | клавиатура для Android 5.0+, 1,2 МБ | установить и включить как клавиатуру |
 
 Подробности по каждой платформе — в README внутри папки:

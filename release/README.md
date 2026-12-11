@@ -5,7 +5,7 @@
 | Папка | Содержимое | Размер |
 |---|---|---|
 | `windows/` | `Skladno.exe` — программа с глобальными горячими клавишами | 13,5 МБ |
-| `macos/` | `Skladno-macos-universal2.zip` — архив с `Skladno.app`, macOS 11+, включая 27 | 22,3 МБ |
+| `macos/` | `Skladno-macos-universal2.zip` — `Skladno.app` для macOS 12+ и ярлык запуска | 26,6 МБ |
 | `android/` | `skladno-1.0.apk` — клавиатура с кнопкой «Исправить всё» | 1,2 МБ |
 
 Версия 1.0. Windows- и Android-сборки без цифровой подписи, macOS-бандл
