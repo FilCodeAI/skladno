@@ -8,6 +8,7 @@
 | `macos/` | `Skladno-macos-universal2.zip` — `Skladno.app` для macOS 12+ и ярлык запуска | 16,5 МБ |
 | `android/` | `skladno-1.2.apk` — клавиатура с кнопкой «Исправить всё» | 1,2 МБ |
 | `linux/` | `Skladno-linux-x86_64.tar.gz` — демон с глобальными клавишами для X11 | 21,6 МБ |
+| `ios/` | `Skladno-ios-unsigned.ipa` — клавиатура для iPhone, iOS 14+, без подписи | 0,4 МБ |
 | `release-notes.md` | что нового: версия 1.2 — соглашение и логи беты, 1.1 — автообновление | — |
 
 Версия 1.2. Windows- и Android-сборки без цифровой подписи, macOS-бандл
