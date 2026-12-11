@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Сборка Windows
+build/
+dist/
+
+# Сборка Mac
+mac/build/
+mac/dist/
+mac/venv/
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+
+# Личные данные
+slova-polzovatelya.txt
+smailikator.log
+
+# Системное
+.DS_Store
+Thumbs.db
+
+.gigatool/
+updater.py
