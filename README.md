@@ -13,12 +13,14 @@
 | `release/windows/Skladno.exe` | программа для Windows 10/11, 13,5 МБ | запустить и нажимать `Ctrl+Alt+Shift+Space` |
 | `release/macos/Skladno-macos-universal2.zip` | архив с `Skladno.app` для Intel и Apple Silicon, macOS 12+, включая 27, 26,6 МБ | распаковать, перетащить в «Программы», запустить через `Start.command` |
 | `release/android/skladno-1.0.apk` | клавиатура для Android 5.0+, 1,2 МБ | установить и включить как клавиатуру |
+| `release/linux/Skladno-linux-x86_64.tar.gz` | демон для Linux (X11), 20,5 МБ | распаковать, `chmod +x`, запустить в терминале |
+| `release/release-notes.md` | что нового в версии 1.0 — отдельный текст под каждую ОС | копировать в чат, на сайт или в рассылку |
 
 Подробности по каждой платформе — в README внутри папки:
 [windows](release/windows/README.md) · [macos](release/macos/README.md) ·
-[android](release/android/README.md).
+[android](release/android/README.md) · [linux](release/linux/README.md).
 
-## Коротко о клавишах (Windows и macOS)
+## Коротко о клавишах (Windows, macOS и Linux)
 
 | Сочетание | Действие |
 |---|---|
