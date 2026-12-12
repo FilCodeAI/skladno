@@ -11,10 +11,12 @@
 | `predzashchita-skladno.pptx` | презентация предзащиты, 7 слайдов, тема Sticker Pop | показывать со сцены; текст выступления — в заметках докладчика |
 | `release/` | папка готовых сборок | отсюда скачивать программу |
 | `release/windows/Skladno.exe` | программа для Windows 10/11, 14,4 МБ | запустить и нажимать `Ctrl+Alt+Shift+Space` |
-| `release/macos/Skladno-macos-universal2.zip` | архив с `Skladno.app` для Intel и Apple Silicon, macOS 12+, включая 27, 17,4 МБ | распаковать, перетащить в «Программы», запустить через `Start.command` |
-| `release/android/skladno-1.5.apk` | клавиатура для Android 5.0+ с оформлением, 2,7 МБ | установить и включить как клавиатуру |
+| `release/windows/Skladno-win7.exe` | сборка для Windows 7 SP1, 8 и 8.1, 9,9 МБ | то же самое на старой системе |
+| `release/macos/Skladno-macos-10.13.zip` | сборка для macOS 10.13–11, 12,9 МБ | перетащить в «Программы», запустить через `Start.command` |
+| `release/macos/Skladno-macos-universal2.zip` | архив с `Skladno.app` для Intel и Apple Silicon, macOS 12+, включая 27, 16,6 МБ | распаковать, перетащить в «Программы», запустить через `Start.command` |
+| `release/android/skladno-1.6.apk` | клавиатура для Android 4.4+ с оформлением, 2,3 МБ | установить и включить как клавиатуру |
 | `release/linux/Skladno-linux-x86_64.tar.gz` | демон для Linux (X11), 22,5 МБ | распаковать, `chmod +x`, запустить в терминале |
-| `release/ios/Skladno-ios-unsigned.ipa` | клавиатура для iPhone, iOS 14+, с оформлением, 1,3 МБ | подписать своим Apple ID (Sideloadly/AltStore) и установить |
+| `release/ios/Skladno-ios-unsigned.ipa` | клавиатура для iPhone, iOS 12.2+, с оформлением, 1,3 МБ | подписать своим Apple ID (Sideloadly/AltStore) и установить |
 | `release/скачать.html` | страница скачивания: сама определяет ОС и её версию | открыть в браузере или включить GitHub Pages |
 | `release/release-notes.md` | что нового: 1.6 — определение ОС, 1.5 — словарь 188 700 слов, 1.4 — ML-модель, 1.3 — оформление | копировать в чат, на сайт или в рассылку |
 | `ml/otchet.md` | отчёт по ML: признаки, данные, метрики, как переобучить | показать на защите |

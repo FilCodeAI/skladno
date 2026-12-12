@@ -86,24 +86,29 @@ const МАНИФЕСТ_RAW = "https://raw.githubusercontent.com/FilCodeAI/skladn
 const ЗАПАСНОЙ = {
   version: "1.6",
   files: {
-    windows: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe", size: 15091983, min_version: "10.0.17763", arch: "x64" },
-    macos: { version: "1.5", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip", size: 17414458, min_version: "12.0", arch: "universal2" },
-    linux: { version: "1.5", url: "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz", size: 22458356, min_version: "0", arch: "x86_64" },
-    android: { version: "1.5", url: "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.5.apk", size: 2788712, min_version: "5.0", arch: "arm64-v8a" },
-    ios: { version: "1.5", url: "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa", size: 1316232, min_version: "14.0", arch: "arm64" }
+    windows: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe", size: 15093118, min_version: "10.0.17763", arch: "x64" },
+    windows7: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe", size: 10425417, min_version: "6.1", arch: "x86_64" },
+    macos: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip", size: 17412387, min_version: "12.0", arch: "universal2" },
+    macos_legacy: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip", size: 13553079, min_version: "10.13", arch: "universal2" },
+    linux: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz", size: 22458691, min_version: "0", arch: "x86_64" },
+    android: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.6.apk", size: 2388451, min_version: "4.4", arch: "arm64-v8a" },
+    ios: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa", size: 1328835, min_version: "12.2", arch: "arm64" }
   },
   support: {
     windows: "Windows 10 (сборка 17763) и новее, включая 11",
+    windows7: "Windows 7 SP1, 8, 8.1 — отдельная сборка",
     macos: "macOS 12 Monterey и новее, Intel и Apple Silicon",
+    macos_legacy: "macOS 10.13 High Sierra — 11 Big Sur",
     linux: "X11, glibc 2.31 и новее (Ubuntu 20.04+)",
-    android: "Android 5.0 и новее",
-    ios: "iOS 14 и новее"
+    android: "Android 4.4 и новее",
+    ios: "iOS 12.2 и новее"
   }
 };
 
 const НАЗВАНИЯ = {
-  windows: "Windows", macos: "macOS", linux: "Linux",
-  android: "Android", ios: "iPhone / iPad"
+  windows: "Windows 10 и 11", windows7: "Windows 7 / 8 / 8.1",
+  macos: "macOS 12 и новее", macos_legacy: "macOS 10.13 – 11",
+  linux: "Linux", android: "Android", ios: "iPhone / iPad"
 };
 
 function числа(строка) {
@@ -156,7 +161,19 @@ function определить() {
 
 function выбрать(манифест, система) {
   const файлы = (манифест && манифест.files) || {};
-  const порядок = [система.имя, "windows", "macos", "linux", "android", "ios"].filter(Boolean);
+
+  if (система.имя === "windows" && файлы.windows7
+      && система.версия && старше(система.версия, "10.0")) {
+    return { ключ: "windows7", файл: файлы.windows7 };
+  }
+  if (система.имя === "macos" && файлы.macos_legacy
+      && система.версия && старше(система.версия, "12.0")) {
+    return { ключ: "macos_legacy", файл: файлы.macos_legacy };
+  }
+  if (система.имя && файлы[система.имя]) {
+    return { ключ: система.имя, файл: файлы[система.имя] };
+  }
+  const порядок = ["windows", "windows7", "macos", "macos_legacy", "linux", "android", "ios"];
   for (const ключ of порядок) {
     if (файлы[ключ]) return { ключ, файл: файлы[ключ] };
   }

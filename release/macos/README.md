@@ -1,5 +1,8 @@
 # Skladno-macos-universal2.zip — macOS 12 и новее
 
+Два архива: `Skladno-macos-universal2.zip` для macOS 12 и новее (16,6 МБ)
+и `Skladno-macos-10.13.zip` для macOS 10.13–11 (12,9 МБ).
+
 Архив, 17,4 МБ. Внутри два файла:
 
 - `Skladno.app` — приложение, universal2: работает нативно на Intel и на Apple

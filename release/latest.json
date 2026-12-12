@@ -1,15 +1,24 @@
 {
   "version": "1.6",
   "released": "2026-12-12",
-  "notes": "Версия 1.6: приложение определяет систему и её версию, показывает их в окне обновлений и берёт сборку, подходящую этой системе. Для скачивания появилась страница с автоопределением ОС.",
+  "notes": "Версия 1.6: старые системы. Windows 7 (и 8/8.1) — отдельная сборка на Python 3.8; macOS 10.13–11 — отдельная сборка; Android с 4.4; iOS с 12.2. Приложение и страница скачивания определяют систему и версию и предлагают подходящий файл.",
   "files": {
     "windows": {
       "version": "1.6",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe",
-      "sha256": "92ffbd6c1e5150107ae3735ce7fa2d4360e518c013c8ca66bfc2e385081d245c",
-      "size": 15091983,
+      "sha256": "428a874a1b0012f0d1139c0d159134c206e4cc096f83f255a78e85d8eac67afe",
+      "size": 15092694,
       "min_version": "10.0.17763",
       "arch": "x64"
+    },
+    "windows7": {
+      "version": "1.6",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe",
+      "sha256": "823ce8196b79d5c3220b5fd46f5d38aa1db99f3039c31ea261574357c3fe480c",
+      "size": 10425513,
+      "min_version": "6.1",
+      "arch": "x86_64",
+      "максимум": "10.0"
     },
     "macos": {
       "version": "1.6",
@@ -17,6 +26,14 @@
       "sha256": "b6fdfd76e66e73a88890d3af4d37a2dd7dca5274b4b114e46892841d6d55e3fd",
       "size": 17412387,
       "min_version": "12.0",
+      "arch": "universal2"
+    },
+    "macos_legacy": {
+      "version": "1.6",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip",
+      "sha256": "2cb1d4867a4d86927163f7ebee5623f33a4d75815a61044700a90d2fb8f5d14a",
+      "size": 13553079,
+      "min_version": "10.13",
       "arch": "universal2"
     },
     "linux": {
@@ -28,29 +45,30 @@
       "arch": "x86_64"
     },
     "android": {
-      "version": "1.5",
-      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.5.apk",
-      "sha256": "2ce438efdde67ad3f140f6de57911602799a57a92a3bf36c9e844752f03a0f34",
-      "size": 2788712,
-      "min_version": "5.0",
+      "version": "1.6",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.6.apk",
+      "sha256": "a1cf7cd8926b9645822c1f278c52a2c420c5cdc954e967aeec8fb1c995faf0c2",
+      "size": 2388451,
+      "min_version": "4.4",
       "arch": "arm64-v8a",
-      "min_api": 21
+      "min_api": 19
     },
     "ios": {
-      "version": "1.5",
+      "version": "1.6",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa",
-      "sha256": "7ba63b852f1737b2f64492f594c2b0755fcaa33e9537bb40c1fbb1e4b1697ebf",
-      "size": 1316232,
-      "min_version": "14.0",
-      "arch": "arm64",
-      "подпись": false
+      "sha256": "7638805fc9e62fddc80a4bef4a2ce250f4253e63a1daf95ae77d300866dcf71a",
+      "size": 1328835,
+      "min_version": "12.2",
+      "arch": "arm64"
     }
   },
   "support": {
     "windows": "Windows 10 (сборка 17763) и новее, включая 11",
+    "windows7": "Windows 7 SP1, 8, 8.1 — отдельная сборка",
     "macos": "macOS 12 Monterey и новее, Intel и Apple Silicon",
+    "macos_legacy": "macOS 10.13 High Sierra — 11 Big Sur",
     "linux": "X11, glibc 2.31 и новее (Ubuntu 20.04+)",
-    "android": "Android 5.0 и новее",
-    "ios": "iOS 14 и новее"
+    "android": "Android 4.4 и новее",
+    "ios": "iOS 12.2 и новее"
   }
 }
