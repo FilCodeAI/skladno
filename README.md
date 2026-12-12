@@ -12,10 +12,12 @@
 | `release/` | папка готовых сборок | отсюда скачивать программу |
 | `release/windows/Skladno.exe` | программа для Windows 10/11, 13,6 МБ | запустить и нажимать `Ctrl+Alt+Shift+Space` |
 | `release/macos/Skladno-macos-universal2.zip` | архив с `Skladno.app` для Intel и Apple Silicon, macOS 12+, включая 27, 16,5 МБ | распаковать, перетащить в «Программы», запустить через `Start.command` |
-| `release/android/skladno-1.3.apk` | клавиатура для Android 5.0+ с оформлением, 1,3 МБ | установить и включить как клавиатуру |
+| `release/android/skladno-1.4.apk` | клавиатура для Android 5.0+ с оформлением, 1,3 МБ | установить и включить как клавиатуру |
 | `release/linux/Skladno-linux-x86_64.tar.gz` | демон для Linux (X11), 21,6 МБ | распаковать, `chmod +x`, запустить в терминале |
 | `release/ios/Skladno-ios-unsigned.ipa` | клавиатура для iPhone, iOS 14+, с оформлением, 0,4 МБ | подписать своим Apple ID (Sideloadly/AltStore) и установить |
-| `release/release-notes.md` | что нового: 1.2 — соглашение и логи беты, 1.1 — автообновление | копировать в чат, на сайт или в рассылку |
+| `release/release-notes.md` | что нового: 1.4 — ML-модель, 1.3 — оформление, 1.2 — соглашение и логи | копировать в чат, на сайт или в рассылку |
+| `ml/otchet.md` | отчёт по ML: признаки, данные, метрики, как переобучить | показать на защите |
+| `ml/model.json` | веса модели, 876 байт | проверять, что меняется при переобучении |
 | `docs/polzovatelskoe-soglashenie.md` | пользовательское соглашение, редакция 1.0 | читать до установки |
 | `docs/soglasie-na-sbor-dannyh-beta.md` | логи беты: что пишется, зачем, как отозвать | решить, включать ли запись |
 
