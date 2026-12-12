@@ -14,6 +14,17 @@
   }
   main { max-width: 720px; margin: 0 auto; }
   h1 { font-size: 30px; margin: 0 0 6px; }
+  .garland {
+    height: 16px; margin: -24px -20px 22px; position: relative;
+    background:
+      radial-gradient(circle at 6px 8px, #e53935 4px, transparent 4.6px) 0 0 / 28px 16px repeat-x,
+      radial-gradient(circle at 20px 10px, #fdd835 4px, transparent 4.6px) 0 0 / 28px 16px repeat-x,
+      radial-gradient(circle at 13px 6px, #43a047 3px, transparent 3.6px) 14px 0 / 28px 16px repeat-x,
+      linear-gradient(#9fc2e8, #9fc2e8) 0 6px / 100% 1px no-repeat;
+  }
+  .hat { font-size: 26px; vertical-align: 6px; margin-right: 4px; }
+  .tree { font-size: 26px; vertical-align: 4px; margin-left: 6px; }
+  .winter { color: #2e7d32; font-size: 14px; margin: 26px 0 0; }
   .sub { color: #5b5b5b; margin: 0 0 24px; }
   .card {
     background: #fff; border: 1px solid #e2ddd3; border-radius: 14px;
@@ -52,7 +63,8 @@
 </head>
 <body>
 <main>
-  <h1>Складно</h1>
+  <div class="garland" aria-hidden="true"></div>
+  <h1><span class="hat">🎅</span>Складно<span class="tree">🎄</span></h1>
   <p class="sub">Исправляет опечатки, раскладку и запятые одной кнопкой. Выбери систему — или просто нажми кнопку, страница сама определит, что у тебя за устройство.</p>
 
   <div class="card">
@@ -70,6 +82,8 @@
 
   <h2>Поддерживаемые версии</h2>
   <ul id="support"></ul>
+
+  <p class="winter">❄️ С Новым годом! Гирлянда, ёлка и шапка — в приложении тоже: их можно выключить галочкой «Новогоднее оформление».</p>
 
   <footer>
     Файлы лежат в открытом репозитории
@@ -103,6 +117,11 @@ const ЗАПАСНОЙ = {
     android: "Android 4.4 и новее",
     ios: "iOS 12.2 и новее"
   }
+};
+
+const ОС_НАЗВАНИЯ = {
+  windows: "Windows", macos: "macOS", linux: "Linux",
+  android: "Android", ios: "iPhone / iPad"
 };
 
 const НАЗВАНИЯ = {
@@ -190,7 +209,7 @@ function показать(манифест, система) {
 
   const версия = система.версия ? ` ${система.версия}` : "";
   systemLabel.innerHTML = система.имя
-    ? `Определили: <b>${НАЗВАНИЯ[система.имя] || система.имя}${версия}</b>`
+    ? `Определили: <b>${ОС_НАЗВАНИЯ[система.имя] || система.имя}${версия}</b>`
     : "Систему определить не удалось — выбери сборку в списке ниже.";
 
   if (!выбранное) {
