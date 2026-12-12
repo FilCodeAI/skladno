@@ -21,26 +21,26 @@
       "максимум": "10.0"
     },
     "macos": {
-      "version": "1.6",
+      "version": "1.8",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip",
-      "sha256": "b6fdfd76e66e73a88890d3af4d37a2dd7dca5274b4b114e46892841d6d55e3fd",
-      "size": 17412387,
+      "sha256": "4bfa906579c7f7b22e3928bbe313f25dca08668683be9a000cfb147ba7ede357",
+      "size": 17416321,
       "min_version": "12.0",
       "arch": "universal2"
     },
     "macos_legacy": {
-      "version": "1.6",
+      "version": "1.8",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip",
-      "sha256": "2cb1d4867a4d86927163f7ebee5623f33a4d75815a61044700a90d2fb8f5d14a",
-      "size": 13553079,
+      "sha256": "8ff39d8d1897a416e8140fa35103acf33db913a102c4471bb49d55b3fa904f19",
+      "size": 13554328,
       "min_version": "10.13",
       "arch": "universal2"
     },
     "linux": {
-      "version": "1.6",
+      "version": "1.8",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz",
-      "sha256": "02143d04694ae1ad6c6c40b326f661c2a4b288d0fffbff8668568016802cec54",
-      "size": 22458691,
+      "sha256": "3ee3881eff70d4e0df85f836c1c1660e6bb94d9a1f9d8f194820ef108aeef612",
+      "size": 22460532,
       "min_version": "0",
       "arch": "x86_64"
     },
