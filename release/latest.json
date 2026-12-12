@@ -6,16 +6,16 @@
     "windows": {
       "version": "1.8",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe",
-      "sha256": "6ff87e886f9e8ec75fdf4132834d039d3d92d2e8bd400ed8514406bd896e039b",
-      "size": 15096773,
+      "sha256": "7fd96069b10d1711fabe80fca4675dc23c99999fbfbcafae5725b6de18bd10f9",
+      "size": 15097097,
       "min_version": "10.0.17763",
       "arch": "x64"
     },
     "windows7": {
       "version": "1.8",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe",
-      "sha256": "fc9fdd70651827bf9bf3f459075ae6bea26c7e1d05ea2206ab9d17c37d872888",
-      "size": 10427731,
+      "sha256": "c4efa3bacb861f3b11a27ef21e0dcf1308ac4f6262fa5ff42daf459dd73209f7",
+      "size": 10427747,
       "min_version": "6.1",
       "arch": "x86_64",
       "максимум": "10.0"
