@@ -1,12 +1,56 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "released": "2026-12-12",
-  "notes": "Версия 1.5: словарь вырос с 50 000 до 188 700 слов. Добавлены слова из орфографического словаря и частотного списка, мусор из субтитров отфильтрован. Модель переобучена: полнота 95,8 % при точности 94,5 %. Плюс ловятся опечатки в первой букве: «апять», «щасливый».",
+  "notes": "Версия 1.6: приложение определяет систему и её версию, показывает их в окне обновлений и берёт сборку, подходящую этой системе. Для скачивания появилась страница с автоопределением ОС.",
   "files": {
     "windows": {
+      "version": "1.6",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe",
-      "sha256": "74c66d1eca4d7789f57bff4709c02b00bd50252c542d7ab7100bc2150e6efe5d",
-      "size": 15090799
+      "sha256": "92ffbd6c1e5150107ae3735ce7fa2d4360e518c013c8ca66bfc2e385081d245c",
+      "size": 15091983,
+      "min_version": "10.0.17763",
+      "arch": "x64"
+    },
+    "macos": {
+      "version": "1.6",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip",
+      "sha256": "b6fdfd76e66e73a88890d3af4d37a2dd7dca5274b4b114e46892841d6d55e3fd",
+      "size": 17412387,
+      "min_version": "12.0",
+      "arch": "universal2"
+    },
+    "linux": {
+      "version": "1.6",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz",
+      "sha256": "02143d04694ae1ad6c6c40b326f661c2a4b288d0fffbff8668568016802cec54",
+      "size": 22458691,
+      "min_version": "0",
+      "arch": "x86_64"
+    },
+    "android": {
+      "version": "1.5",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.5.apk",
+      "sha256": "2ce438efdde67ad3f140f6de57911602799a57a92a3bf36c9e844752f03a0f34",
+      "size": 2788712,
+      "min_version": "5.0",
+      "arch": "arm64-v8a",
+      "min_api": 21
+    },
+    "ios": {
+      "version": "1.5",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa",
+      "sha256": "7ba63b852f1737b2f64492f594c2b0755fcaa33e9537bb40c1fbb1e4b1697ebf",
+      "size": 1316232,
+      "min_version": "14.0",
+      "arch": "arm64",
+      "подпись": false
     }
+  },
+  "support": {
+    "windows": "Windows 10 (сборка 17763) и новее, включая 11",
+    "macos": "macOS 12 Monterey и новее, Intel и Apple Silicon",
+    "linux": "X11, glibc 2.31 и новее (Ubuntu 20.04+)",
+    "android": "Android 5.0 и новее",
+    "ios": "iOS 14 и новее"
   }
 }

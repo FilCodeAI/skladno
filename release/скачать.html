@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Складно — скачать</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px 64px;
+    font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f6f4ef; color: #1b1b1b;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  .sub { color: #5b5b5b; margin: 0 0 24px; }
+  .card {
+    background: #fff; border: 1px solid #e2ddd3; border-radius: 14px;
+    padding: 20px; margin: 0 0 16px;
+  }
+  .system { font-size: 14px; color: #5b5b5b; margin-bottom: 10px; }
+  .system b { color: #1b1b1b; }
+  .main-btn {
+    display: inline-block; padding: 14px 22px; border-radius: 10px;
+    background: #1a73e8; color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 17px;
+  }
+  .main-btn:hover { background: #1558b0; }
+  .meta { font-size: 13px; color: #6b6b6b; margin-top: 10px; }
+  .warn {
+    margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: #fff4e5; border: 1px solid #f0c48a; font-size: 14px;
+  }
+  h2 { font-size: 18px; margin: 28px 0 10px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid #efeae0; font-size: 15px;
+  }
+  li:last-child { border-bottom: 0; }
+  li a { color: #1a73e8; text-decoration: none; }
+  li span.small { color: #6b6b6b; font-size: 13px; }
+  .other { display: none; }
+  .toggle {
+    background: none; border: 0; color: #1a73e8; cursor: pointer;
+    font-size: 15px; padding: 0; margin-top: 10px;
+  }
+  footer { color: #6b6b6b; font-size: 13px; margin-top: 28px; }
+  code { background: #efeae0; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Складно</h1>
+  <p class="sub">Исправляет опечатки, раскладку и запятые одной кнопкой. Выбери систему — или просто нажми кнопку, страница сама определит, что у тебя за устройство.</p>
+
+  <div class="card">
+    <div class="system" id="system">Определяю систему…</div>
+    <a class="main-btn" id="main" href="#">Скачать</a>
+    <div class="meta" id="meta"></div>
+    <div class="warn" id="warn" hidden></div>
+    <button class="toggle" id="toggle">Показать все платформы</button>
+  </div>
+
+  <div class="other" id="other">
+    <h2>Все сборки</h2>
+    <ul id="list"></ul>
+  </div>
+
+  <h2>Поддерживаемые версии</h2>
+  <ul id="support"></ul>
+
+  <footer>
+    Файлы лежат в открытом репозитории
+    <a href="https://github.com/FilCodeAI/skladno">FilCodeAI/skladno</a>.
+    Windows — без подписи, macOS — ad-hoc: при первом запуске система попросит
+    подтверждение. Логи беты пишутся только на устройство.
+  </footer>
+</main>
+
+<script>
+const МАНИФЕСТ_RAW = "https://raw.githubusercontent.com/FilCodeAI/skladno/main/release/latest.json";
+
+// Запасная копия: страница работает и без сети, и с открытого файла.
+const ЗАПАСНОЙ = {
+  version: "1.6",
+  files: {
+    windows: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe", size: 15091983, min_version: "10.0.17763", arch: "x64" },
+    macos: { version: "1.5", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip", size: 17414458, min_version: "12.0", arch: "universal2" },
+    linux: { version: "1.5", url: "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz", size: 22458356, min_version: "0", arch: "x86_64" },
+    android: { version: "1.5", url: "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.5.apk", size: 2788712, min_version: "5.0", arch: "arm64-v8a" },
+    ios: { version: "1.5", url: "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa", size: 1316232, min_version: "14.0", arch: "arm64" }
+  },
+  support: {
+    windows: "Windows 10 (сборка 17763) и новее, включая 11",
+    macos: "macOS 12 Monterey и новее, Intel и Apple Silicon",
+    linux: "X11, glibc 2.31 и новее (Ubuntu 20.04+)",
+    android: "Android 5.0 и новее",
+    ios: "iOS 14 и новее"
+  }
+};
+
+const НАЗВАНИЯ = {
+  windows: "Windows", macos: "macOS", linux: "Linux",
+  android: "Android", ios: "iPhone / iPad"
+};
+
+function числа(строка) {
+  return String(строка || "").split(/[._-]/).map(ч => parseInt(ч, 10) || 0).concat([0, 0, 0]).slice(0, 3);
+}
+
+function старше(своя, минимум) {
+  // Сравниваем только те части, которые вообще известны: в User-Agent
+  // у Windows есть лишь «10.0», а сборка (17763) не сообщается.
+  const a = числа(своя), b = числа(минимум);
+  const глубина = String(своя).split(/[._-]/).length;
+  for (let i = 0; i < Math.min(глубина, 3); i++) {
+    if (a[i] !== b[i]) return a[i] < b[i];
+  }
+  return false;
+}
+
+function размер(байт) {
+  if (!байт) return "";
+  const мб = байт / 1048576;
+  return (мб >= 1 ? мб.toFixed(1) : (байт / 1024).toFixed(0)) + (мб >= 1 ? " МБ" : " КБ");
+}
+
+function определить() {
+  const ua = navigator.userAgent;
+  const платформа = (navigator.userAgentData && navigator.userAgentData.platform) || "";
+
+  if (/iPhone|iPad|iPod/i.test(ua) || (платформа === "iOS")) {
+    const m = ua.match(/OS (\d+)[_.](\d+)/);
+    return { имя: "ios", версия: m ? `${m[1]}.${m[2]}` : "", подпись: "iPhone / iPad" };
+  }
+  if (/Android/i.test(ua)) {
+    const m = ua.match(/Android (\d+(?:\.\d+)?)/);
+    return { имя: "android", версия: m ? m[1] : "", подпись: "Android" };
+  }
+  if (/Windows/i.test(ua) || платформа === "Windows") {
+    const m = ua.match(/Windows NT (\d+)\.(\d+)/);
+    // Windows 11 и 10 — обе NT 10.0, различить можно только по сборке.
+    return { имя: "windows", версия: m ? `${m[1]}.${m[2]}` : "", подпись: "Windows" };
+  }
+  if (/Mac OS X|Macintosh/i.test(ua) || платформа === "macOS") {
+    const m = ua.match(/Mac OS X (\d+)[_.](\d+)(?:[_.](\d+))?/);
+    return { имя: "macos", версия: m ? `${m[1]}.${m[2]}` : "", подпись: "macOS" };
+  }
+  if (/Linux|X11/i.test(ua) || платформа === "Linux") {
+    return { имя: "linux", версия: "", подпись: "Linux" };
+  }
+  return { имя: "", версия: "", подпись: "не определена" };
+}
+
+function выбрать(манифест, система) {
+  const файлы = (манифест && манифест.files) || {};
+  const порядок = [система.имя, "windows", "macos", "linux", "android", "ios"].filter(Boolean);
+  for (const ключ of порядок) {
+    if (файлы[ключ]) return { ключ, файл: файлы[ключ] };
+  }
+  return null;
+}
+
+function показать(манифест, система) {
+  const файлы = (манифест && манифест.files) || {};
+  const выбранное = выбрать(манифест, система);
+  const systemLabel = document.getElementById("system");
+  const кнопка = document.getElementById("main");
+  const meta = document.getElementById("meta");
+  const warn = document.getElementById("warn");
+
+  const версия = система.версия ? ` ${система.версия}` : "";
+  systemLabel.innerHTML = система.имя
+    ? `Определили: <b>${НАЗВАНИЯ[система.имя] || система.имя}${версия}</b>`
+    : "Систему определить не удалось — выбери сборку в списке ниже.";
+
+  if (!выбранное) {
+    кнопка.textContent = "Выбери сборку ниже";
+    кнопка.href = "#other";
+    document.getElementById("other").style.display = "block";
+    return;
+  }
+
+  const { ключ, файл } = выбранное;
+  кнопка.textContent = `Скачать для ${НАЗВАНИЯ[ключ] || ключ}`;
+  кнопка.href = файл.url;
+  meta.textContent = [`Версия ${файл.version || "—"}`, файл.arch, размер(файл.size)]
+    .filter(Boolean).join(" · ");
+
+  if (система.версия && файл.min_version && файл.min_version !== "0"
+      && старше(система.версия, файл.min_version)) {
+    warn.hidden = false;
+    warn.textContent = `Похоже, у тебя ${система.подпись} ${система.версия}, а сборка `
+      + `требует версии ${файл.min_version} или новее. Обнови систему — `
+      + `на старой версии приложение не запустится.`;
+  }
+
+  const список = document.getElementById("list");
+  список.innerHTML = "";
+  for (const [имя, данные] of Object.entries(файлы)) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${НАЗВАНИЯ[имя] || имя}<br>`
+      + `<span class="small">версия ${данные.version} · ${данные.min_version && данные.min_version !== "0"
+        ? "от " + данные.min_version : "без ограничений"}</span></span>`
+      + `<a href="${данные.url}">скачать</a>`;
+    список.appendChild(li);
+  }
+
+  const поддержка = document.getElementById("support");
+  поддержка.innerHTML = "";
+  for (const [имя, текст] of Object.entries((манифест && манифест.support) || {})) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${НАЗВАНИЯ[имя] || имя}</span><span class="small">${текст}</span>`;
+    поддержка.appendChild(li);
+  }
+}
+
+document.getElementById("toggle").addEventListener("click", () => {
+  const блок = document.getElementById("other");
+  блок.style.display = блок.style.display === "block" ? "none" : "block";
+});
+
+const система = определить();
+показать(ЗАПАСНОЙ, система);
+
+// Если манифест доступен по сети — берём его: там свежие версии и файлы.
+fetch(МАНИФЕСТ_RAW, { cache: "no-store" })
+  .then(ответ => ответ.ok ? ответ.json() : null)
+  .then(данные => {
+    if (!данные || !данные.files) return;
+    // Свежий манифест дополняет запасной: если в сети старый файл без
+    // нужных полей, страница не остаётся с пустыми строками.
+    const файлы = {};
+    const ключи = new Set([...Object.keys(ЗАПАСНОЙ.files), ...Object.keys(данные.files)]);
+    for (const ключ of ключи) {
+      файлы[ключ] = { ...(ЗАПАСНОЙ.files[ключ] || {}), ...(данные.files[ключ] || {}) };
+    }
+    показать({
+      ...ЗАПАСНОЙ, ...данные,
+      files: файлы,
+      support: { ...ЗАПАСНОЙ.support, ...(данные.support || {}) }
+    }, система);
+  })
+  .catch(() => {});
+
+// В Chrome можно уточнить версию Windows 11 по платформе.
+if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+  navigator.userAgentData.getHighEntropyValues(["platformVersion"])
+    .then(данные => {
+      const версия = данные.platformVersion;
+      if (система.имя === "windows" && версия) {
+        const сборка = parseInt(String(версия).split(".")[2] || "0", 10);
+        система.версия = сборка >= 22000 ? "11" : "10";
+        система.подпись = сборка >= 22000 ? "Windows 11" : "Windows 10";
+        показать(ЗАПАСНОЙ, система);
+      }
+    })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
