@@ -25,6 +25,18 @@
   .hat { font-size: 26px; vertical-align: 6px; margin-right: 4px; }
   .tree { font-size: 26px; vertical-align: 4px; margin-left: 6px; }
   .winter { color: #2e7d32; font-size: 14px; margin: 26px 0 0; }
+  .snowfield {
+    position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+  }
+  .snowfield i {
+    position: absolute; top: -12px; color: #cfe6ff; font-style: normal;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(220deg); }
+  }
+  main { position: relative; z-index: 1; }
+  .tree-big { font-size: 34px; line-height: 1; }
   .sub { color: #5b5b5b; margin: 0 0 24px; }
   .card {
     background: #fff; border: 1px solid #e2ddd3; border-radius: 14px;
@@ -62,9 +74,10 @@
 </style>
 </head>
 <body>
+<div class="snowfield" id="snow" aria-hidden="true"></div>
 <main>
   <div class="garland" aria-hidden="true"></div>
-  <h1><span class="hat">🎅</span>Складно<span class="tree">🎄</span></h1>
+  <h1><span class="hat">🎅</span>Складно<span class="tree tree-big">🎄</span></h1>
   <p class="sub">Исправляет опечатки, раскладку и запятые одной кнопкой. Выбери систему — или просто нажми кнопку, страница сама определит, что у тебя за устройство.</p>
 
   <div class="card">
@@ -98,15 +111,15 @@ const МАНИФЕСТ_RAW = "https://raw.githubusercontent.com/FilCodeAI/skladn
 
 // Запасная копия: страница работает и без сети, и с открытого файла.
 const ЗАПАСНОЙ = {
-  version: "1.8",
+  version: "1.9",
   files: {
-    windows: { version: "1.8", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe", size: 15097097, min_version: "10.0.17763", arch: "x64" },
-    windows7: { version: "1.8", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe", size: 10427747, min_version: "6.1", arch: "x86_64" },
-    macos: { version: "1.8", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip", size: 17416321, min_version: "12.0", arch: "universal2" },
-    macos_legacy: { version: "1.8", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip", size: 13554328, min_version: "10.13", arch: "universal2" },
-    linux: { version: "1.8", url: "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz", size: 22460532, min_version: "0", arch: "x86_64" },
-    android: { version: "1.8", url: "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.8.apk", size: 3232318, min_version: "4.4", arch: "arm64-v8a" },
-    ios: { version: "1.8", url: "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa", size: 1333392, min_version: "12.2", arch: "arm64" }
+    windows: { version: "1.9", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe", size: 15100188, min_version: "10.0.17763", arch: "x64" },
+    windows7: { version: "1.9", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe", size: 10428673, min_version: "6.1", arch: "x86_64" },
+    macos: { version: "1.9", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip", size: 17416061, min_version: "12.0", arch: "universal2" },
+    macos_legacy: { version: "1.9", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip", size: 13554340, min_version: "10.13", arch: "universal2" },
+    linux: { version: "1.9", url: "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz", size: 22462213, min_version: "0", arch: "x86_64" },
+    android: { version: "1.9", url: "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.9.apk", size: 2390627, min_version: "4.4", arch: "arm64-v8a" },
+    ios: { version: "1.9", url: "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa", size: 1333824, min_version: "12.2", arch: "arm64" }
   },
   support: {
     windows: "Windows 10 (сборка 17763) и новее, включая 11",
@@ -257,6 +270,22 @@ document.getElementById("toggle").addEventListener("click", () => {
   const блок = document.getElementById("other");
   блок.style.display = блок.style.display === "block" ? "none" : "block";
 });
+
+// Снег: тридцать снежинок со случайной скоростью и размером.
+(() => {
+  const поле = document.getElementById("snow");
+  if (!поле) return;
+  for (let i = 0; i < 30; i++) {
+    const снежинка = document.createElement("i");
+    снежинка.textContent = i % 3 === 0 ? "❄" : "·";
+    снежинка.style.left = Math.random() * 100 + "%";
+    снежинка.style.fontSize = (8 + Math.random() * 12).toFixed(0) + "px";
+    снежинка.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    снежинка.style.animationDuration = (9 + Math.random() * 12).toFixed(1) + "s";
+    снежинка.style.animationDelay = (-Math.random() * 12).toFixed(1) + "s";
+    поле.appendChild(снежинка);
+  }
+})();
 
 const система = определить();
 показать(ЗАПАСНОЙ, система);
