@@ -10,12 +10,12 @@
 |---|---|---|
 | `predzashchita-skladno.pptx` | презентация предзащиты, 7 слайдов, тема Sticker Pop | показывать со сцены; текст выступления — в заметках докладчика |
 | `release/` | папка готовых сборок | отсюда скачивать программу |
-| `release/windows/Skladno.exe` | программа для Windows 10/11, 13,6 МБ | запустить и нажимать `Ctrl+Alt+Shift+Space` |
-| `release/macos/Skladno-macos-universal2.zip` | архив с `Skladno.app` для Intel и Apple Silicon, macOS 12+, включая 27, 16,5 МБ | распаковать, перетащить в «Программы», запустить через `Start.command` |
-| `release/android/skladno-1.4.apk` | клавиатура для Android 5.0+ с оформлением, 1,3 МБ | установить и включить как клавиатуру |
-| `release/linux/Skladno-linux-x86_64.tar.gz` | демон для Linux (X11), 21,6 МБ | распаковать, `chmod +x`, запустить в терминале |
-| `release/ios/Skladno-ios-unsigned.ipa` | клавиатура для iPhone, iOS 14+, с оформлением, 0,4 МБ | подписать своим Apple ID (Sideloadly/AltStore) и установить |
-| `release/release-notes.md` | что нового: 1.4 — ML-модель, 1.3 — оформление, 1.2 — соглашение и логи | копировать в чат, на сайт или в рассылку |
+| `release/windows/Skladno.exe` | программа для Windows 10/11, 14,4 МБ | запустить и нажимать `Ctrl+Alt+Shift+Space` |
+| `release/macos/Skladno-macos-universal2.zip` | архив с `Skladno.app` для Intel и Apple Silicon, macOS 12+, включая 27, 17,4 МБ | распаковать, перетащить в «Программы», запустить через `Start.command` |
+| `release/android/skladno-1.5.apk` | клавиатура для Android 5.0+ с оформлением, 2,7 МБ | установить и включить как клавиатуру |
+| `release/linux/Skladno-linux-x86_64.tar.gz` | демон для Linux (X11), 22,5 МБ | распаковать, `chmod +x`, запустить в терминале |
+| `release/ios/Skladno-ios-unsigned.ipa` | клавиатура для iPhone, iOS 14+, с оформлением, 1,3 МБ | подписать своим Apple ID (Sideloadly/AltStore) и установить |
+| `release/release-notes.md` | что нового: 1.5 — словарь 188 700 слов, 1.4 — ML-модель, 1.3 — оформление | копировать в чат, на сайт или в рассылку |
 | `ml/otchet.md` | отчёт по ML: признаки, данные, метрики, как переобучить | показать на защите |
 | `ml/model.json` | веса модели, 876 байт | проверять, что меняется при переобучении |
 | `docs/polzovatelskoe-soglashenie.md` | пользовательское соглашение, редакция 1.0 | читать до установки |
@@ -42,7 +42,7 @@
 
 ## Приватность
 
-Словарь на 49 255 слов и все правила считаются на устройстве. Текст никуда
+Словарь на 188 700 слов и все правила считаются на устройстве. Текст никуда
 не отправляется. Личный словарь подтверждённых слов хранится рядом с
 программой (`slova-polzovatelya.txt`) или в настройках клавиатуры на Android.
 
