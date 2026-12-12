@@ -1,21 +1,21 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "released": "2026-12-12",
-  "notes": "Версия 1.7: новогоднее оформление — гирлянда, шапка и ёлка в окне и на клавиатурах, выключается галочкой. В репозиторий добавлен архив первых рабочих версий каждой платформы.",
+  "notes": "Версия 1.8: смайлик ставится только по делу. Он больше не появляется в деловых письмах, вопросах, отказах и длинных текстах, а тон берётся из последней фразы. Появился архив первых версий.",
   "files": {
     "windows": {
-      "version": "1.7",
+      "version": "1.8",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe",
-      "sha256": "7d4c85f55108064bf870fdbf58d0f7f1a9dcd8a17c6b95474a053e7ae9ee6897",
-      "size": 15096111,
+      "sha256": "6ff87e886f9e8ec75fdf4132834d039d3d92d2e8bd400ed8514406bd896e039b",
+      "size": 15096773,
       "min_version": "10.0.17763",
       "arch": "x64"
     },
     "windows7": {
-      "version": "1.7",
+      "version": "1.8",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe",
-      "sha256": "89675e4fa50a973f93cebfb72f7dc71cba5e76874090cd8fd68d2b14f2adc7fe",
-      "size": 10426567,
+      "sha256": "fc9fdd70651827bf9bf3f459075ae6bea26c7e1d05ea2206ab9d17c37d872888",
+      "size": 10427731,
       "min_version": "6.1",
       "arch": "x86_64",
       "максимум": "10.0"
@@ -45,19 +45,19 @@
       "arch": "x86_64"
     },
     "android": {
-      "version": "1.7",
-      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.7.apk",
-      "sha256": "3a44b784c991889031e57786ace2eb3ec0ebd044371e4188416ca613f5b2164f",
-      "size": 3234304,
+      "version": "1.8",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.8.apk",
+      "sha256": "a680527b57ed390b174e82f8ae8cf55eeedc7309995a2c5fe9606530152a9c6a",
+      "size": 3232318,
       "min_version": "4.4",
       "arch": "arm64-v8a",
       "min_api": 19
     },
     "ios": {
-      "version": "1.7",
+      "version": "1.8",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa",
-      "sha256": "71951864f3b587e2e8816bf8ca66db0bddd1b22fb4364dafa211373339e26978",
-      "size": 1331831,
+      "sha256": "67d86cdfaf5e589dc25de82cf46c3da2c0d081736c2c8b663f2740071f3b1131",
+      "size": 1333392,
       "min_version": "12.2",
       "arch": "arm64"
     }
