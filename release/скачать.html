@@ -98,15 +98,15 @@ const МАНИФЕСТ_RAW = "https://raw.githubusercontent.com/FilCodeAI/skladn
 
 // Запасная копия: страница работает и без сети, и с открытого файла.
 const ЗАПАСНОЙ = {
-  version: "1.6",
+  version: "1.7",
   files: {
-    windows: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe", size: 15093118, min_version: "10.0.17763", arch: "x64" },
-    windows7: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe", size: 10425417, min_version: "6.1", arch: "x86_64" },
+    windows: { version: "1.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe", size: 15096111, min_version: "10.0.17763", arch: "x64" },
+    windows7: { version: "1.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe", size: 10426567, min_version: "6.1", arch: "x86_64" },
     macos: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip", size: 17412387, min_version: "12.0", arch: "universal2" },
     macos_legacy: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip", size: 13553079, min_version: "10.13", arch: "universal2" },
     linux: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz", size: 22458691, min_version: "0", arch: "x86_64" },
-    android: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.6.apk", size: 2388451, min_version: "4.4", arch: "arm64-v8a" },
-    ios: { version: "1.6", url: "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa", size: 1328835, min_version: "12.2", arch: "arm64" }
+    android: { version: "1.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.7.apk", size: 3234304, min_version: "4.4", arch: "arm64-v8a" },
+    ios: { version: "1.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa", size: 1331831, min_version: "12.2", arch: "arm64" }
   },
   support: {
     windows: "Windows 10 (сборка 17763) и новее, включая 11",
@@ -262,7 +262,7 @@ const система = определить();
 показать(ЗАПАСНОЙ, система);
 
 // Если манифест доступен по сети — берём его: там свежие версии и файлы.
-fetch(МАНИФЕСТ_RAW, { cache: "no-store" })
+fetch(МАНИФЕСТ_RAW + "?t=" + Date.now(), { cache: "no-store" })
   .then(ответ => ответ.ok ? ответ.json() : null)
   .then(данные => {
     if (!данные || !данные.files) return;
@@ -271,7 +271,13 @@ fetch(МАНИФЕСТ_RAW, { cache: "no-store" })
     const файлы = {};
     const ключи = new Set([...Object.keys(ЗАПАСНОЙ.files), ...Object.keys(данные.files)]);
     for (const ключ of ключи) {
-      файлы[ключ] = { ...(ЗАПАСНОЙ.files[ключ] || {}), ...(данные.files[ключ] || {}) };
+      const свой = ЗАПАСНОЙ.files[ключ] || {};
+      const сСети = данные.files[ключ] || {};
+      // GitHub отдаёт raw из кэша: если в сети версия старее запасной,
+      // верим запасной, иначе страница «откатывается» на прошлый релиз.
+      файлы[ключ] = (свой.version && сСети.version && старше(сСети.version, свой.version))
+        ? { ...свой, ...сСети }
+        : { ...сСети, ...свой };
     }
     показать({
       ...ЗАПАСНОЙ, ...данные,
