@@ -1,8 +1,31 @@
 # Складно
 
+**Текущая версия — 1.9 от 12 декабря 2026.** Сборки одинаковые по версии
+на всех платформах, обновляются в этом же репозитории.
+
+| Платформа | Версия | Файл |
+|---|---|---|
+| Windows 10/11 | 1.9 | `release/windows/Skladno.exe` |
+| Windows 7 SP1, 8, 8.1 | 1.9 | `release/windows/Skladno-win7.exe` |
+| macOS 12+ | 1.9 | `release/macos/Skladno-macos-universal2.zip` |
+| macOS 10.13–11 | 1.9 | `release/macos/Skladno-macos-10.13.zip` |
+| Linux (X11) | 1.9 | `release/linux/Skladno-linux-x86_64.tar.gz` |
+| Android 4.4+ | 1.9 | `release/android/skladno-1.9.apk` |
+| iOS 12.2+ | 1.9 | `release/ios/Skladno-ios-unsigned.ipa` |
+
 Утилита, которая исправляет текст в любом поле одной кнопкой: опечатки,
 чужую раскладку, запятые и уместный смайлик. Здесь лежат только готовые
 файлы — исходников в репозитории нет.
+
+## Какие версии хранятся
+
+- **Текущая** — в папках `release/` (см. таблицу выше), её и нужно скачивать.
+- **Первые рабочие** — в `release/archive/`: Windows и Android 1.0,
+  macOS и Linux 1.2, iOS 1.3. Это история проекта, не для работы.
+- **Все промежуточные** — в истории git: файл любой версии достаётся
+  командой `git show <коммит>:release/windows/Skladno.exe`. Список версий —
+  `git log --oneline -- release/windows/Skladno.exe`, что менялось —
+  `release/release-notes.md`.
 
 ## Что где лежит
 
