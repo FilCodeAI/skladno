@@ -1,63 +1,63 @@
 {
-  "version": "1.9",
+  "version": "2.0",
   "released": "2026-12-12",
-  "notes": "Версия 1.9: больше новогоднего декора — гирлянда с провисом и свечением, снежинки, ёлка со звездой и шариками, шапка Деда Мороза в окне; на клавиатурах гирлянда со снегом и Дед Мороз с ёлкой; на странице скачивания идёт снег.",
+  "notes": "Версия 2.0: ML-часть проверена по методике курса — кросс-валидация на пяти фолдах по словам, сравнение логистической регрессии, дерева, леса и бустинга, важность признаков и порог по цене ошибки (0,70). Точность решения 95,4 %, полнота 91,2 %.",
   "files": {
     "windows": {
-      "version": "1.9",
+      "version": "2.0",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe",
-      "sha256": "038fb73d471b1141e185f0be1a2d90a8235219c4b2d67218ab7cfbfc943541c4",
-      "size": 15100188,
+      "sha256": "dae8a1118d89889806ada31772b768c914c9152093ef801dfffa7231825df0e3",
+      "size": 15100162,
       "min_version": "10.0.17763",
       "arch": "x64"
     },
     "windows7": {
-      "version": "1.9",
+      "version": "2.0",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe",
-      "sha256": "8978d9116532dbc6399244c4df1d63c937c09d624b1386ded854e5e84d77f77f",
-      "size": 10428673,
+      "sha256": "01c415e5fda3fc18f463dfa55ddf814980ba4b742fb52af34b8dd9d07e933f7e",
+      "size": 10429381,
       "min_version": "6.1",
       "arch": "x86_64",
       "максимум": "10.0"
     },
     "macos": {
-      "version": "1.9",
+      "version": "2.0",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip",
-      "sha256": "80d0c7133eb16c70cb7e3ac1196536e3bc5d7e1b0c1fd7f3220725c72308a579",
-      "size": 17416061,
+      "sha256": "c851361b066091537fb441a96f364b5ef02c7ed336deb6bbd8d1d14778e10f0d",
+      "size": 17415974,
       "min_version": "12.0",
       "arch": "universal2"
     },
     "macos_legacy": {
-      "version": "1.9",
+      "version": "2.0",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip",
-      "sha256": "ff4189db571109d6a6adf7970f4c64d34c4f554a42132f0bc854f673b0da1af1",
-      "size": 13554340,
+      "sha256": "3dd1c8503414080e5a9d5388aa67ac9afa9e29f66638f4b4ba8ec5bdce628f02",
+      "size": 13555034,
       "min_version": "10.13",
       "arch": "universal2"
     },
     "linux": {
-      "version": "1.9",
+      "version": "2.0",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz",
-      "sha256": "03b7d9a6be3f8b8a763098fb9d82663cb67fcb90f493a2681150cd23722da4f7",
-      "size": 22462213,
+      "sha256": "eafcdfccb7a1ae74429a53cc3493deecada27d237f04f59927cc5f6d9a5db2ec",
+      "size": 22461651,
       "min_version": "0",
       "arch": "x86_64"
     },
     "android": {
-      "version": "1.9",
-      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-1.9.apk",
-      "sha256": "8ed2d35583f24708546d03da77628ce0aa89661fb32740bf90219e4d4b978f48",
-      "size": 2390627,
+      "version": "2.0",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-2.0.apk",
+      "sha256": "ab827f8c848a39d49269e3c5994893c520c9f8e4d33f4bad554f9e74a2cfd845",
+      "size": 2390545,
       "min_version": "4.4",
       "arch": "arm64-v8a",
       "min_api": 19
     },
     "ios": {
-      "version": "1.9",
+      "version": "2.0",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa",
-      "sha256": "7b3353da60116235211dcbabaa5647791515833289d4d46de45c0e3853a82960",
-      "size": 1333824,
+      "sha256": "f873e73f13dddc88cd3c4dd2f2a282035d2d49105e241b0a5fb8b88630935803",
+      "size": 1334482,
       "min_version": "12.2",
       "arch": "arm64"
     }
