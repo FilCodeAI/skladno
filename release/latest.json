@@ -1,63 +1,63 @@
 {
-  "version": "2.1",
-  "released": "2026-12-12",
-  "notes": "Версия 2.1: кнопка «Логировать в файл» стала постоянной — она не относится к бете и остаётся в приложении после её окончания. Файлы лог1.md, лог2.md пишутся рядом с программой, по сети ничего не уходит, переключатель живёт в настройках.",
+  "version": "2.2",
+  "released": "2026-12-14",
+  "notes": "Версия 2.2: исправление опечаток переведено на градиентный бустинг — 120 неглубоких деревьев прямо в приложении, офлайн и без зависимостей. На проверке из 300 случайных слов с опечатками верно исправляется 84 % (у прежней линейной модели — 80 %), на редких словах качество выросло заметно. Модель теперь входит и в сборки для macOS и Linux. Пополнен список частых опечаток: «превот», «спасиба», «сегодняа», «малако», «пожалуста», «агенство».",
   "files": {
     "windows": {
-      "version": "2.1",
+      "version": "2.2",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe",
-      "sha256": "3c99fc61627621227e835e7450e329fd0a0684500536e967095fcd38eadaabc2",
-      "size": 15101048,
+      "sha256": "3ed2f7c5eb052aefeca3b5627f8e6d56fc9f83b276f5a68ebdf45b8149ceebb8",
+      "size": 15113242,
       "min_version": "10.0.17763",
       "arch": "x64"
     },
     "windows7": {
-      "version": "2.1",
+      "version": "2.2",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe",
-      "sha256": "e931e28bd4c4729b0bf97e4b436c3e1fc5861899899c904c6f8fa8504b68ea36",
-      "size": 10429890,
+      "sha256": "42714410af65e764b9caefbc14eb093df5a693277331c49d8c3313f0d33f5414",
+      "size": 10442854,
       "min_version": "6.1",
       "arch": "x86_64",
       "максимум": "10.0"
     },
     "macos": {
-      "version": "2.1",
+      "version": "2.2",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip",
-      "sha256": "b189f2e798b8d1172fcc5add00d803ffe1cfc3350ae8c40c04e47d077d203f7b",
-      "size": 17416447,
+      "sha256": "6c9384e1b702857b83ac50caa1c4a17fcf7cdc9bd733e15aec708a63ad03893b",
+      "size": 17433751,
       "min_version": "12.0",
       "arch": "universal2"
     },
     "macos_legacy": {
-      "version": "2.1",
+      "version": "2.2",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip",
-      "sha256": "e715aea88f341345d8d00456411c4930d47061007f0d30f1cb2868d3c17eae6a",
-      "size": 13555504,
+      "sha256": "d83990577c028adce82c0fe34d62258f74df698e0893b97d645e2eaaf19a8274",
+      "size": 13569591,
       "min_version": "10.13",
       "arch": "universal2"
     },
     "linux": {
-      "version": "2.1",
+      "version": "2.2",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz",
-      "sha256": "48ddf675c4689738fdd4459cc12757395de84cf5df1c382d59f0b93a10aceeae",
-      "size": 22460692,
+      "sha256": "cc1f5e7133e36ebb547d5deaebd3bc2c608f745ce24ce9d140091d9cc926b58b",
+      "size": 22473434,
       "min_version": "0",
       "arch": "x86_64"
     },
     "android": {
-      "version": "2.1",
-      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-2.1.apk",
-      "sha256": "5bb535e489f43d941cc08c5a61d544f4db8c7032612ef96b4ace9a924d904a40",
-      "size": 2390533,
+      "version": "2.2",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-2.2.apk",
+      "sha256": "0fb67b66de53d3a527195b3ef82dbfe7c90590461e0d7066fa3fa0e535cf23a9",
+      "size": 2413135,
       "min_version": "4.4",
       "arch": "arm64-v8a",
       "min_api": 19
     },
     "ios": {
-      "version": "2.1",
+      "version": "2.2",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa",
-      "sha256": "53ebae613e95a292009ae9a0a029c9bd3e867371f4a1828e571163777f148587",
-      "size": 1334514,
+      "sha256": "ce7e0148138da634253a13cb53ffc3d4e19d1e47c4a318ddd2ecc5aef8d523ed",
+      "size": 1351796,
       "min_version": "12.2",
       "arch": "arm64"
     }
