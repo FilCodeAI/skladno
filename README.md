@@ -1,17 +1,17 @@
 # Складно
 
-**Текущая версия — 2.0 от 13 декабря 2026.** Сборки одинаковые по версии
+**Текущая версия — 2.1 от 14 декабря 2026.** Сборки одинаковые по версии
 на всех платформах, обновляются в этом же репозитории.
 
 | Платформа | Версия | Файл |
 |---|---|---|
-| Windows 10/11 | 2.0 | `release/windows/Skladno.exe` |
-| Windows 7 SP1, 8, 8.1 | 2.0 | `release/windows/Skladno-win7.exe` |
-| macOS 12+ | 2.0 | `release/macos/Skladno-macos-universal2.zip` |
-| macOS 10.13–11 | 2.0 | `release/macos/Skladno-macos-10.13.zip` |
-| Linux (X11) | 2.0 | `release/linux/Skladno-linux-x86_64.tar.gz` |
-| Android 4.4+ | 2.0 | `release/android/skladno-2.0.apk` |
-| iOS 12.2+ | 2.0 | `release/ios/Skladno-ios-unsigned.ipa` |
+| Windows 10/11 | 2.1 | `release/windows/Skladno.exe` |
+| Windows 7 SP1, 8, 8.1 | 2.1 | `release/windows/Skladno-win7.exe` |
+| macOS 12+ | 2.1 | `release/macos/Skladno-macos-universal2.zip` |
+| macOS 10.13–11 | 2.1 | `release/macos/Skladno-macos-10.13.zip` |
+| Linux (X11) | 2.1 | `release/linux/Skladno-linux-x86_64.tar.gz` |
+| Android 4.4+ | 2.1 | `release/android/skladno-2.1.apk` |
+| iOS 12.2+ | 2.1 | `release/ios/Skladno-ios-unsigned.ipa` |
 
 Утилита, которая исправляет текст в любом поле одной кнопкой: опечатки,
 чужую раскладку, запятые и уместный смайлик. Здесь лежат только готовые
@@ -36,7 +36,7 @@
 | `release/windows/Skladno-win7.exe` | сборка для Windows 7 SP1, 8 и 8.1, 9,9 МБ | то же самое на старой системе |
 | `release/macos/Skladno-macos-10.13.zip` | сборка для macOS 10.13–11, 12,9 МБ | перетащить в «Программы», запустить через `Start.command` |
 | `release/macos/Skladno-macos-universal2.zip` | архив с `Skladno.app` для Intel и Apple Silicon, macOS 12+, включая 27, 16,6 МБ | распаковать, перетащить в «Программы», запустить через `Start.command` |
-| `release/android/skladno-2.0.apk` | клавиатура для Android 4.4+ с оформлением, 3,1 МБ | установить и включить как клавиатуру |
+| `release/android/skladno-2.1.apk` | клавиатура для Android 4.4+ с оформлением, 3,1 МБ | установить и включить как клавиатуру |
 | `release/linux/Skladno-linux-x86_64.tar.gz` | демон для Linux (X11), 21,4 МБ | распаковать, `chmod +x`, запустить в терминале |
 | `release/ios/Skladno-ios-unsigned.ipa` | клавиатура для iPhone, iOS 12.2+, с оформлением, 1,3 МБ | подписать своим Apple ID (Sideloadly/AltStore) и установить |
 | `release/скачать.html` | страница скачивания: сама определяет ОС и её версию | открыть в браузере или включить GitHub Pages |
