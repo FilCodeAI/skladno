@@ -1,63 +1,63 @@
 {
-  "version": "2.4",
-  "released": "2026-12-15",
-  "notes": "Версия 2.4: в настройках Windows появилась строгость исправлений — «осторожно», «обычно», «смелее». Если в окне уточнения оставить поле пустым, слово запоминается и больше не спрашивается. В словарь добавлен сленг («крч», «хз», «сорри», «плиз» и др.). APK для Android теперь подписан постоянным ключом; из-за смены подписи его ставят поверх, предварительно удалив старую версию.",
+  "version": "2.6",
+  "released": "2026-12-19",
+  "notes": "Версия 2.6: латинские буквы-двойники в русских словах, свои сокращения («пж» → «пожалуйста», «спс» → «спасибо»), автооформление текста — заглавная в начале, вопросительный знак и лишние пробелы, статистика исправлений. Добавлены близость клавиш на клавиатуре, выгрузка чатов MAX с шифрованием и локальная модель на своих сообщениях. Сборки обновлены для Windows, Windows 7, macOS, Linux, Android и iOS.",
   "files": {
     "windows": {
-      "version": "2.4",
+      "version": "2.6",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe",
-      "sha256": "7bba1d1e9252441dc093f43cba49a847dfaac31dac0cea3ac3cde8468d7e0f68",
-      "size": 15113684,
+      "sha256": "5507b9683f2ce04a393cac5c9176effd445f77e98447e7ebd34d76d97b0fcac5",
+      "size": 23726360,
       "min_version": "10.0.17763",
       "arch": "x64"
     },
     "windows7": {
-      "version": "2.4",
+      "version": "2.6",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe",
-      "sha256": "0eb62680094cfb2e0f666fb2e77714a1f0a178a1afa52c9a7809883d25668a4e",
-      "size": 10444160,
+      "sha256": "aa5e16cc0f9087cc3d1974e92e7c1df006e0411b7397664033149a3bac3b651f",
+      "size": 10478796,
       "min_version": "6.1",
       "arch": "x86_64",
       "максимум": "10.0"
     },
     "macos": {
-      "version": "2.4",
+      "version": "2.6",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip",
-      "sha256": "e473e126b74940a001405b6ac925ce634b626df34bdb644a938ff5033150ce6d",
-      "size": 17435126,
+      "sha256": "20e72452ec495b11c8b905b0d236c80c558ab325f037bf5d52e2d90969f46462",
+      "size": 17451968,
       "min_version": "12.0",
       "arch": "universal2"
     },
     "macos_legacy": {
-      "version": "2.4",
+      "version": "2.6",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip",
-      "sha256": "ee61f77d64ed7303869742426fd17643cbce77f0ba63a28abcd568856c2a0a13",
-      "size": 13570385,
+      "sha256": "5b77ad8afe96d980998debb4ae100a6b3e9b059df1a0d64611fc559444096873",
+      "size": 13582139,
       "min_version": "10.13",
       "arch": "universal2"
     },
     "linux": {
-      "version": "2.4",
+      "version": "2.6",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz",
-      "sha256": "0e02b1ba54390aadc7c812f9431d55b3e10d7269d2e987e96dfb90d2403fcae8",
-      "size": 22475816,
+      "sha256": "18d6a2d6bef7204674125fc52a1443d960f5d9280a659490ab77ce7739618245",
+      "size": 22495590,
       "min_version": "0",
       "arch": "x86_64"
     },
     "android": {
-      "version": "2.4",
-      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-2.4.apk",
-      "sha256": "503e3f008f0eeca83ecdc4c6cde3c41f337fd20bfa2bdc47a4d69e00fd67f66c",
-      "size": 1870618,
+      "version": "2.6",
+      "url": "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-2.6.apk",
+      "sha256": "53545ff841f8cec020c916fd5f32d8ba129de869e3498247b0c9ed5e3d2fc461",
+      "size": 1876131,
       "min_version": "4.4",
       "arch": "arm64-v8a",
       "min_api": 19
     },
     "ios": {
-      "version": "2.4",
+      "version": "2.6",
       "url": "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa",
-      "sha256": "2a0417ff7490b7e1a05549321740cdf77f90e524f6f567054af7a2df3b0ba413",
-      "size": 1352094,
+      "sha256": "f5818141ce55f34f4b93e48cfed62c9421c8e08c4270d9dc77c58ec93e181ad3",
+      "size": 1364395,
       "min_version": "12.2",
       "arch": "arm64"
     }
