@@ -1,0 +1,133 @@
+/* Стиль «Киберпанк» — неон, сетка и терминал. */
+:root {
+  --bg: #060913;
+  --fg: #d9f7ff;
+  --heading: #ffffff;
+  --muted: #8aa4b8;
+  --accent: #00f0ff;
+  --accent-dark: #ff2bd6;
+  --good: #b6ff5c;
+  --good-bg: #0a1a12;
+  --good-border: #4b7a2a;
+  --warn-bg: #2a1420;
+  --warn-border: #ff2bd6;
+  --warn-fg: #ffd1f5;
+  --old-fg: #ff7a9c;
+  --old-bg: rgba(255, 43, 214, .14);
+  --font: Consolas, "Cascadia Code", "Segoe UI", monospace;
+  --font-size: 16px;
+  --display: Consolas, "Cascadia Code", "Courier New", monospace;
+  --display-tracking: -0.02em;
+  --mono: Consolas, "Cascadia Code", monospace;
+  --radius: 4px;
+  --radius-sm: 3px;
+  --card: rgba(9, 17, 31, .86);
+  --card-fg: #d9f7ff;
+  --card-border: rgba(0, 240, 255, .4);
+  --shadow: 0 0 0 1px rgba(0, 240, 255, .18), 0 0 34px -8px rgba(0, 240, 255, .5);
+  --alt-bg: rgba(7, 13, 24, .74);
+  --paper-2: #0d1a2b;
+  --field-bg: #07101d;
+  --field-border: rgba(0, 240, 255, .45);
+  --field-radius: 2px;
+  --header-bg: rgba(6, 9, 19, .86);
+  --header-fg: #e6fbff;
+  --header-border: rgba(0, 240, 255, .45);
+  --header-blur: blur(12px);
+  --header-h: 64px;
+  --nav-link: #b5e9f5;
+  --nav-active: #ff2bd6;
+  --brand-bg: linear-gradient(135deg, #00f0ff, #ff2bd6);
+  --brand-fg: #051019;
+  --brand-radius: 3px;
+  --eyebrow: #00f0ff;
+  --badge-bg: rgba(0, 240, 255, .12);
+  --badge-fg: #7cf7ff;
+  --badge-border: rgba(0, 240, 255, .5);
+  --primary-bg: linear-gradient(90deg, #00f0ff 0%, #6bf7ff 48%, #ff2bd6 100%);
+  --primary-fg: #041018;
+  --primary-hover: linear-gradient(90deg, #5ff7ff 0%, #9dfaff 48%, #ff69df 100%);
+  --primary-shadow: 0 0 22px rgba(0, 240, 255, .45);
+  --btn-radius: 0;
+  --btn-size: 15px;
+  --ghost-bg: transparent;
+  --ghost-fg: #90f5ff;
+  --ghost-border: 1px solid rgba(0, 240, 255, .65);
+  --kbd-bg: #0d1a2b;
+  --kbd-border: rgba(0, 240, 255, .45);
+  --kbd-fg: #baf8ff;
+  --window-bar-bg: linear-gradient(90deg, rgba(0, 240, 255, .24), rgba(255, 43, 214, .22));
+  --window-bar-fg: #c9fbff;
+  --key-bg: #0b1727;
+  --key-border: rgba(0, 240, 255, .45);
+  --key-radius: 2px;
+  --chip-bg: rgba(0, 240, 255, .1);
+  --chip-border: rgba(0, 240, 255, .35);
+  --step-bg: linear-gradient(135deg, #00f0ff, #ff2bd6);
+  --step-fg: #041018;
+  --privacy-bg: linear-gradient(135deg, #090617 0%, #170b2a 55%, #06203a 100%);
+  --privacy-fg: #e4fbff;
+  --privacy-heading: #ffffff;
+  --privacy-muted: #9db8c8;
+  --privacy-accent: #ff2bd6;
+  --footer-bg: #04060d;
+  --footer-fg: #8aa4b8;
+  --footer-link: #c9fbff;
+  --footer-border: rgba(0, 240, 255, .35);
+  --season: #00f0ff;
+  --focus: #f9f871;
+}
+
+body {
+  background-color: #060913;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, .06) 1px, transparent 1px),
+    radial-gradient(700px 380px at 88% 4%, rgba(255, 43, 214, .26), transparent 62%),
+    radial-gradient(700px 420px at 4% 84%, rgba(0, 240, 255, .2), transparent 65%),
+    linear-gradient(180deg, #060913 0%, #0a1224 100%);
+  background-size: 42px 42px, 42px 42px, auto, auto, auto;
+  background-attachment: fixed;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+  mix-blend-mode: screen;
+}
+.site-header, main, .site-footer { position: relative; z-index: 1; }
+.site-header {
+  border-bottom: 1px solid var(--header-border);
+  box-shadow: 0 0 24px rgba(0, 240, 255, .22);
+}
+.brand { text-transform: uppercase; letter-spacing: .05em; }
+.site-nav a { text-transform: uppercase; letter-spacing: .05em; font-size: 12px; }
+h1, h2, h3 { text-transform: uppercase; letter-spacing: .02em; }
+h1 {
+  text-shadow: 3px 0 0 rgba(255, 43, 214, .55), -3px 0 0 rgba(0, 240, 255, .55);
+}
+.hero h1 .accent { color: #00f0ff; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-weight: 700; }
+.panel, .demo-card, .download-card, .keys-card, .build-card, .os-card {
+  position: relative; backdrop-filter: blur(6px);
+}
+.window { border: 1px solid rgba(0, 240, 255, .55); box-shadow: 0 0 28px -6px rgba(0, 240, 255, .45); }
+.window-bar { border-bottom: 1px solid rgba(0, 240, 255, .4); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.window-bar::before {
+  content: ">_"; color: #00f0ff; font-weight: 700; order: -1; margin-right: 2px;
+}
+.field-line { color: #c9fbff; box-shadow: inset 0 0 16px rgba(0, 240, 255, .1); }
+.badge-old { color: #ff7a9c; background: rgba(255, 43, 214, .16); border: 1px solid rgba(255, 43, 214, .4); }
+.demo-after { background: #08170f; border-color: #4b7a2a; color: #b6ff5c; }
+.btn { text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
+.btn.primary { clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
+.btn.ghost { border-color: rgba(0, 240, 255, .6); }
+.btn.ghost:hover { background: rgba(0, 240, 255, .12); color: #c9fbff; border-color: #00f0ff; }
+.os-card:hover { box-shadow: 0 0 28px -4px rgba(255, 43, 214, .55); border-color: #ff2bd6; }
+.os-card-stripe { border-radius: 0; height: 4px; }
+.example-chip { border-color: rgba(0, 240, 255, .3); color: #90f5ff; }
+.privacy { border-block: 1px solid rgba(255, 43, 214, .45); }
+.stat { border-top: 2px solid #ff2bd6; }
+.stat strong { color: #00f0ff; text-shadow: 0 0 18px rgba(0, 240, 255, .45); }
+.site-footer { border-top: 1px solid var(--footer-border); }
+.crumbs a { color: #00f0ff; }
+.style-badge { background: rgba(255, 43, 214, .14); border: 1px solid rgba(255, 43, 214, .5); color: #ff9be9; }

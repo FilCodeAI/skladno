@@ -1,0 +1,110 @@
+/* Стиль «Модерн» — Windows 10/11 Fluent / Acrylic. */
+:root {
+  --bg: #f4f7fc;
+  --fg: #172033;
+  --heading: #0f1b33;
+  --muted: #5b667a;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --good: #0f8a5f;
+  --good-bg: #ecfdf5;
+  --good-border: #8ce0bd;
+  --warn-bg: #fff7e6;
+  --warn-border: #f0c674;
+  --warn-fg: #513a00;
+  --old-fg: #b42318;
+  --old-bg: #fef0ee;
+  --font: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-size: 17px;
+  --display: "Segoe UI", "Inter", system-ui, sans-serif;
+  --display-tracking: -0.035em;
+  --mono: "Cascadia Code", Consolas, monospace;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --card: rgba(255, 255, 255, .86);
+  --card-fg: #172033;
+  --card-border: rgba(148, 163, 184, .3);
+  --shadow: 0 24px 60px -34px rgba(30, 64, 175, .55), 0 2px 8px rgba(15, 23, 42, .04);
+  --alt-bg: rgba(255, 255, 255, .62);
+  --paper-2: #eef3fb;
+  --field-bg: #ffffff;
+  --field-border: #cbd7ea;
+  --field-radius: 14px;
+  --header-bg: rgba(255, 255, 255, .72);
+  --header-fg: #172033;
+  --header-border: rgba(148, 163, 184, .28);
+  --header-blur: blur(18px) saturate(160%);
+  --header-h: 68px;
+  --nav-link: #3d4a61;
+  --nav-active: #2563eb;
+  --brand-bg: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  --brand-fg: #ffffff;
+  --brand-radius: 12px;
+  --eyebrow: #2563eb;
+  --badge-bg: #e8efff;
+  --badge-fg: #1d4ed8;
+  --badge-border: rgba(37, 99, 235, .2);
+  --primary-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #4f46e5 100%);
+  --primary-fg: #ffffff;
+  --primary-hover: linear-gradient(135deg, #1d4ed8 0%, #1e40af 60%, #4338ca 100%);
+  --primary-shadow: 0 12px 28px -12px rgba(37, 99, 235, .75);
+  --btn-radius: 14px;
+  --btn-size: 16px;
+  --ghost-bg: rgba(255, 255, 255, .85);
+  --ghost-fg: #172033;
+  --ghost-border: 1px solid rgba(148, 163, 184, .45);
+  --kbd-bg: #eef3fb;
+  --kbd-border: #cbd7ea;
+  --kbd-fg: #172033;
+  --window-bar-bg: linear-gradient(135deg, #2563eb, #4f46e5);
+  --window-bar-fg: #ffffff;
+  --key-bg: #ffffff;
+  --key-border: #cbd7ea;
+  --key-radius: 9px;
+  --chip-bg: #eef4ff;
+  --chip-border: #d5e2fb;
+  --step-bg: linear-gradient(135deg, #2563eb, #7c3aed);
+  --step-fg: #ffffff;
+  --privacy-bg: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e3a8a 100%);
+  --privacy-fg: #eef4ff;
+  --privacy-heading: #ffffff;
+  --privacy-muted: #b8c7e6;
+  --privacy-accent: #93c5fd;
+  --footer-bg: transparent;
+  --footer-fg: #5b667a;
+  --footer-link: #172033;
+  --footer-border: rgba(148, 163, 184, .3);
+  --season: #0f8a5f;
+  --focus: #f59e0b;
+}
+
+body {
+  background-color: #f4f7fc;
+  background-image:
+    radial-gradient(780px 420px at 88% -6%, rgba(124, 58, 237, .18), transparent 62%),
+    radial-gradient(680px 380px at 6% 10%, rgba(37, 99, 235, .2), transparent 62%),
+    radial-gradient(600px 380px at 62% 76%, rgba(14, 165, 233, .12), transparent 65%);
+  background-attachment: fixed;
+}
+.site-header { box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 8px 24px -18px rgba(15, 23, 42, .35); }
+.panel, .demo-card, .download-card, .keys-card, .build-card, .os-card {
+  backdrop-filter: blur(16px) saturate(140%);
+}
+.window { border-radius: 24px 24px 20px 20px; }
+.window-bar {
+  border-radius: 22px 22px 0 0;
+  padding: 12px 18px;
+  letter-spacing: -.01em;
+}
+.hero h1 { font-weight: 800; letter-spacing: -.045em; }
+.hero h1 .accent {
+  background: linear-gradient(120deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.btn { border-radius: 14px; }
+.btn.primary:hover { transform: translateY(-1px); }
+.os-card { border-radius: 2px; }
+.os-card { border-radius: 20px; }
+.os-card:hover { box-shadow: 0 26px 55px -30px rgba(37, 99, 235, .6); }
+.example-chip { border-radius: 10px; }
+.site-footer { border-top: 1px solid var(--header-border); }

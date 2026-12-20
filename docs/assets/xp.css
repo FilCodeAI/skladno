@@ -1,0 +1,157 @@
+/* Главная страница — улучшенный Windows XP Luna. */
+:root {
+  --bg: #eef4fb;
+  --fg: #14213d;
+  --heading: #0a2a6b;
+  --muted: #475569;
+  --accent: #0b4fc4;
+  --accent-dark: #062f88;
+  --good: #1f7a3d;
+  --good-bg: #eefaf0;
+  --good-border: #7fbf8f;
+  --warn-bg: #fff7dd;
+  --warn-border: #e0b84a;
+  --warn-fg: #4a3500;
+  --old-fg: #a61b1b;
+  --old-bg: #fde8e8;
+  --font: "Tahoma", "Segoe UI", sans-serif;
+  --font-size: 16px;
+  --display: "Tahoma", "Segoe UI", sans-serif;
+  --display-tracking: -0.01em;
+  --mono: "Consolas", "Lucida Console", monospace;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --card: #fffefa;
+  --card-fg: #14213d;
+  --card-border: #b9b29f;
+  --shadow: 0 2px 0 rgba(255, 255, 255, .9) inset, 0 14px 30px -18px rgba(0, 40, 110, .55);
+  --alt-bg: #fffdf7;
+  --paper-2: #f1ede2;
+  --field-bg: #ffffff;
+  --field-border: #8e99ab;
+  --field-radius: 7px;
+  --header-bg: linear-gradient(180deg, #5eb0ff 0%, #2179f2 12%, #0b56d6 48%, #0a46b8 86%, #1862df 100%);
+  --header-fg: #ffffff;
+  --header-border: #062978;
+  --header-blur: none;
+  --header-h: 62px;
+  --nav-link: #ffffff;
+  --nav-active: #ffe066;
+  --brand-bg: linear-gradient(180deg, #ffd970 0%, #f2a51f 100%);
+  --brand-fg: #3b2500;
+  --brand-radius: 8px;
+  --eyebrow: #0b4fc4;
+  --eyebrow-transform: none;
+  --badge-bg: #e8f0ff;
+  --badge-fg: #0b4fc4;
+  --badge-border: #a9c2ef;
+  --primary-bg: linear-gradient(180deg, #66b0ff 0%, #2a7ff0 48%, #0b4fc4 52%, #0a3fa6 100%);
+  --primary-fg: #ffffff;
+  --primary-hover: linear-gradient(180deg, #7cbcff 0%, #3d8ef5 48%, #0d57d0 52%, #0b46b5 100%);
+  --primary-shadow: 0 3px 0 #052569, inset 0 1px 0 rgba(255, 255, 255, .5);
+  --btn-radius: 6px;
+  --btn-size: 15px;
+  --ghost-bg: linear-gradient(180deg, #ffffff 0%, #f0ede2 55%, #ddd8c8 100%);
+  --ghost-fg: #14213d;
+  --ghost-border: 1px solid #7b7a6d;
+  --kbd-bg: #f3efe4;
+  --kbd-border: #b9b29f;
+  --kbd-fg: #14213d;
+  --window-bar-bg: linear-gradient(180deg, #4aa3ff 0%, #0a56d8 14%, #0a3fb2 55%, #1c6be4 100%);
+  --window-bar-fg: #ffffff;
+  --key-bg: #ffffff;
+  --key-border: #8e99ab;
+  --key-radius: 6px;
+  --chip-bg: #eef3ff;
+  --chip-border: #c5d6f5;
+  --step-bg: linear-gradient(180deg, #4a9bff, #0b4fc4);
+  --step-fg: #ffffff;
+  --privacy-bg: linear-gradient(135deg, #08307f 0%, #0b4fc4 58%, #1d6be0 100%);
+  --privacy-fg: #f2f6ff;
+  --privacy-heading: #ffffff;
+  --privacy-muted: #c9dcf8;
+  --privacy-accent: #ffe066;
+  --footer-bg: linear-gradient(180deg, #3f8efc 0%, #1769e0 14%, #0b4fc4 55%, #0a3aa0 100%);
+  --footer-fg: rgba(255, 255, 255, .88);
+  --footer-link: #ffffff;
+  --footer-border: #06236e;
+  --season: #ffe066;
+  --focus: #ffcf33;
+}
+
+body {
+  background-color: #d9ecff;
+  background-image:
+    radial-gradient(900px 340px at 82% 4%, rgba(255, 255, 255, .78), transparent 65%),
+    radial-gradient(1200px 420px at 15% 10%, rgba(255, 255, 255, .35), transparent 60%),
+    linear-gradient(180deg, #3f8ff0 0%, #8fc4fb 24%, #e6f3ff 47%, #f6f4ec 64%, #d7ebc4 84%, #8fc766 100%);
+  background-attachment: fixed;
+}
+
+.site-header {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 2px 8px rgba(0, 30, 90, .28);
+}
+.site-header .brand { text-shadow: 0 1px 1px rgba(0, 25, 80, .65); }
+.site-header .brand-mark { border: 1px solid #9b6200; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 1px 2px rgba(0, 25, 80, .45); text-shadow: none; }
+.site-nav a { text-shadow: 0 1px 1px rgba(0, 20, 70, .45); }
+.site-nav a:hover, .site-nav a[aria-current="page"] { border-bottom-color: #ffe066; }
+
+h1 { color: #0a2a6b; text-shadow: 0 1px 0 #ffffff; }
+.hero h1 .accent { color: #0b4fc4; }
+
+.panel, .demo-card, .download-card, .keys-card, .build-card, .os-card {
+  border: 1px solid #8f8a7c;
+  box-shadow: 0 1px 0 #ffffff inset, 0 1px 0 #ffffff, 0 14px 26px -18px rgba(0, 35, 110, .55);
+}
+.window {
+  border: 2px solid #0a47c8;
+  border-radius: 11px 11px 8px 8px;
+  box-shadow: 0 2px 0 rgba(255, 255, 255, .55) inset, 0 18px 34px -20px rgba(0, 30, 100, .7);
+}
+.window-bar {
+  border-bottom: 1px solid #052569;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
+  text-shadow: 1px 1px 1px #052569;
+  padding: 9px 12px;
+}
+.window-bar::before {
+  content: "";
+  width: 15px; height: 15px; flex: 0 0 auto; border-radius: 3px;
+  background: radial-gradient(circle at 50% 42%, #ffe066 0 47%, #b97900 50% 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 1px 1px rgba(0, 20, 70, .55);
+  order: -1; margin-right: 2px;
+}
+.window-bar span:first-of-type { margin-right: auto; }
+.window-tag {
+  padding: 2px 7px; border-radius: 4px; font-weight: 600;
+  background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .28);
+}
+.field-line { box-shadow: inset 1px 1px 2px rgba(20, 33, 61, .16); }
+.badge-old { text-decoration: none; border: 1px solid #efb3b3; padding: 0 5px; }
+.hero-keys .hero-key { box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(20, 33, 61, .18); }
+
+.btn.primary { text-shadow: 0 1px 1px #062569; }
+.btn.ghost { box-shadow: inset 0 1px 0 #fff; }
+.btn.ghost:hover { background: linear-gradient(180deg, #ffffff 0%, #f6f4ec 55%, #e6e2d4 100%); }
+
+.section-head h2 { color: #0a2a6b; text-shadow: 0 1px 0 #fff; }
+.eyebrow { font-weight: 700; }
+.features { background: #fffdf7; }
+.feature-num { color: #0b4fc4; }
+.example-chip { background: #eef3ff; border-color: #c5d6f5; color: #14213d; }
+.os-card { border-top: 3px solid #0b4fc4; }
+.os-card-stripe { display: none; }
+.os-card-meta { font-family: var(--mono); }
+.os-card-link { color: #0b4fc4; }
+
+.privacy { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+.stat strong { text-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.privacy .stat { border-top-color: #ffe066; }
+
+.site-footer { border-top: 2px solid #06236e; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); }
+.site-footer .brand-mark { border: 1px solid #9b6200; }
+.site-footer a:hover { color: #ffe066; }
+
+/* Подстраницы, если на них открыть XP-тему */
+.crumbs a { color: #0b4fc4; }
+.style-badge { background: #e8f0ff; border: 1px solid #a9c2ef; color: #0b4fc4; }

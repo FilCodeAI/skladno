@@ -1,0 +1,108 @@
+/* Стиль «Модерн · Material» — для Android: светлый, округлый, яркий. */
+:root {
+  --bg: #f2f9f5;
+  --fg: #14231d;
+  --heading: #0e2a21;
+  --muted: #52665d;
+  --accent: #0e9f6e;
+  --accent-dark: #0a7a54;
+  --good: #0e9f6e;
+  --good-bg: #e7f9ef;
+  --good-border: #8fd9b8;
+  --warn-bg: #fff6dc;
+  --warn-border: #eccb72;
+  --warn-fg: #574200;
+  --old-fg: #c23434;
+  --old-bg: #fdeaea;
+  --font: "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
+  --font-size: 17px;
+  --display: "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
+  --display-tracking: -0.025em;
+  --mono: "Consolas", "Roboto Mono", monospace;
+  --radius: 30px;
+  --radius-sm: 20px;
+  --card: #ffffff;
+  --card-fg: #14231d;
+  --card-border: rgba(14, 159, 110, .14);
+  --shadow: 0 18px 44px -26px rgba(11, 97, 68, .45), 0 2px 6px rgba(20, 35, 29, .04);
+  --alt-bg: #ffffff;
+  --paper-2: #e8f5ee;
+  --field-bg: #f6fbf8;
+  --field-border: #bfe3d2;
+  --field-radius: 18px;
+  --header-bg: rgba(255, 255, 255, .86);
+  --header-fg: #14231d;
+  --header-border: rgba(14, 159, 110, .16);
+  --header-blur: blur(16px);
+  --header-h: 68px;
+  --nav-link: #3c5a4c;
+  --nav-active: #0e9f6e;
+  --brand-bg: linear-gradient(135deg, #0e9f6e 0%, #16b8a0 55%, #3b82f6 100%);
+  --brand-fg: #ffffff;
+  --brand-radius: 16px;
+  --eyebrow: #0e9f6e;
+  --badge-bg: #e4f7ee;
+  --badge-fg: #0a7a54;
+  --badge-border: rgba(14, 159, 110, .2);
+  --primary-bg: linear-gradient(135deg, #0e9f6e 0%, #12b886 55%, #22c55e 100%);
+  --primary-fg: #ffffff;
+  --primary-hover: linear-gradient(135deg, #0a7a54 0%, #0e9f6e 55%, #16a34a 100%);
+  --primary-shadow: 0 12px 26px -12px rgba(14, 159, 110, .7);
+  --btn-radius: 999px;
+  --btn-size: 16px;
+  --ghost-bg: #ffffff;
+  --ghost-fg: #14231d;
+  --ghost-border: 1px solid rgba(14, 159, 110, .28);
+  --kbd-bg: #e8f5ee;
+  --kbd-border: #bfe3d2;
+  --kbd-fg: #14231d;
+  --window-bar-bg: linear-gradient(135deg, #0e9f6e, #3b82f6);
+  --window-bar-fg: #ffffff;
+  --key-bg: #ffffff;
+  --key-border: #bfe3d2;
+  --key-radius: 12px;
+  --chip-bg: #e8f5ee;
+  --chip-border: #c8e6d8;
+  --step-bg: linear-gradient(135deg, #0e9f6e, #22c55e);
+  --step-fg: #ffffff;
+  --privacy-bg: linear-gradient(135deg, #08231c 0%, #0d3a2c 55%, #0e5a43 100%);
+  --privacy-fg: #e9fbf2;
+  --privacy-heading: #ffffff;
+  --privacy-muted: #a9d6c3;
+  --privacy-accent: #c7f464;
+  --footer-bg: transparent;
+  --footer-fg: #52665d;
+  --footer-link: #14231d;
+  --footer-border: rgba(14, 159, 110, .16);
+  --season: #0e9f6e;
+  --focus: #f59e0b;
+}
+
+body {
+  background-color: #f2f9f5;
+  background-image:
+    radial-gradient(520px 360px at 88% 4%, rgba(199, 244, 100, .45), transparent 65%),
+    radial-gradient(560px 380px at 4% 16%, rgba(59, 130, 246, .16), transparent 62%),
+    radial-gradient(600px 420px at 72% 78%, rgba(14, 159, 110, .16), transparent 65%);
+  background-attachment: fixed;
+}
+.site-header { box-shadow: 0 6px 22px -18px rgba(14, 159, 110, .45); }
+.panel, .demo-card, .download-card, .keys-card, .build-card, .os-card {
+  border-radius: 28px;
+}
+.window { border-radius: 30px; }
+.window-bar { padding: 13px 20px; }
+.window-bar::before {
+  content: ""; width: 14px; height: 14px; border-radius: 50%; order: -1;
+  background: #c7f464; box-shadow: 0 0 0 3px rgba(199, 244, 100, .3);
+}
+.field-line { border-radius: 16px; }
+.btn.primary:hover { transform: translateY(-1px); }
+.example-chip { border-radius: 999px; padding: 4px 11px; }
+.os-card { border-radius: 26px; }
+.os-card:hover { border-color: #0e9f6e; }
+.os-card-stripe { height: 8px; }
+.privacy { border-radius: 0; }
+.site-footer { border-top: 1px solid var(--footer-border); }
+.crumbs a { color: #0e9f6e; }
+.style-badge { background: #e4f7ee; border: 1px solid rgba(14, 159, 110, .25); color: #0a7a54; }

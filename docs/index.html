@@ -5,435 +5,241 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Складно — исправление текста одной кнопкой</title>
 <meta name="description" content="Складно исправляет опечатки, чужую раскладку, запятые и тире в любом поле ввода одной кнопкой. Бесплатно, офлайн, Windows, macOS, Linux, Android и iOS.">
-<meta property="og:title" content="Складно — текст без опечаток одной кнопкой">
-<meta property="og:description" content="Опечатки, раскладка, пунктуация и уместный смайлик в любом поле ввода. Работает офлайн и никуда не отправляет текст.">
+<meta property="og:title" content="Складно — исправление текста одной кнопкой">
+<meta property="og:description" content="Складно исправляет опечатки, чужую раскладку, запятые и тире в любом поле ввода одной кнопкой. Бесплатно, офлайн, Windows, macOS, Linux, Android и iOS.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://filcodeai.github.io/skladno/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23103CBF'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23F2C14E'/%3E%3Ccircle cx='24' cy='27' r='3' fill='%231C2430'/%3E%3Ccircle cx='40' cy='27' r='3' fill='%231C2430'/%3E%3Cpath d='M21 37c3 6 19 6 22 0' fill='none' stroke='%231C2430' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<style>
-  :root {
-    --paper: #F6F3EC;
-    --paper-2: #EFEAE0;
-    --ink: #1C2430;
-    --muted: #5C6470;
-    --blue: #103CBF;
-    --blue-dark: #0B2A8A;
-    --sky: #DCE9FF;
-    --gold: #F2C14E;
-    --green: #1F7A4D;
-    --line: #DAD3C4;
-    --white: #FFFFFF;
-    --radius: 16px;
-    --shadow: 0 18px 42px -24px rgba(28, 36, 48, .45);
-    --wrapl: 1120px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font: 17px/1.55 "Segoe UI", "Tahoma", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-    -webkit-font-smoothing: antialiased;
-  }
-  img, svg { max-width: 100%; }
-  a { color: var(--blue); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-  a:hover { color: var(--blue-dark); }
-  .wrap { width: min(100% - 40px, var(--wrapl)); margin: 0 auto; }
-  .skip {
-    position: absolute; left: -999px; top: 8px; z-index: 100;
-    background: var(--ink); color: var(--white); padding: 10px 14px; border-radius: 8px;
-  }
-  .skip:focus { left: 12px; }
-  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-
-  /* Шапка */
-  .site-header {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(246, 243, 236, .9);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
-  .brand-mark {
-    width: 32px; height: 32px; border-radius: 9px; background: var(--blue);
-    display: grid; place-items: center; color: var(--gold); font-size: 19px; line-height: 1;
-  }
-  .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
-  .site-nav a { color: var(--ink); text-decoration: none; font-size: 15px; padding: 6px 0; border-bottom: 2px solid transparent; }
-  .site-nav a:hover { border-bottom-color: var(--blue); }
-
-  /* Общие секции */
-  section { padding: 72px 0; }
-  .section-head { max-width: 760px; margin-bottom: 34px; }
-  .eyebrow { margin: 0 0 14px; color: var(--blue); font-size: 14px; font-weight: 700; letter-spacing: .02em; }
-  h1, h2, h3 { line-height: 1.12; letter-spacing: -.025em; margin: 0; }
-  h2 { font-size: clamp(30px, 4vw, 44px); }
-  h3 { font-size: 21px; letter-spacing: -.01em; }
-  .lead { font-size: clamp(18px, 2.1vw, 21px); color: var(--muted); max-width: 620px; margin: 18px 0 0; }
-  .section-note { color: var(--muted); margin: 12px 0 0; max-width: 650px; }
-
-  /* Кнопки */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 13px 20px; border-radius: 10px; border: 2px solid transparent;
-    font: 600 16px/1.2 inherit; text-decoration: none; cursor: pointer;
-    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
-  }
-  .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--blue); color: var(--white); box-shadow: 0 6px 0 var(--blue-dark); }
-  .btn-primary:hover { background: var(--blue-dark); color: var(--white); }
-  .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--white); }
-  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
-  kbd {
-    display: inline-block; padding: 2px 6px; border-radius: 5px;
-    background: var(--paper-2); border: 1px solid var(--line); border-bottom-width: 2px;
-    font: 600 12px/1.3 Consolas, "SFMono-Regular", Menlo, monospace; color: var(--ink);
-    white-space: nowrap;
-  }
-  .btn-primary kbd { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.35); color: var(--white); }
-
-  /* Первый экран */
-  .hero { padding: 64px 0 76px; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 54px; align-items: center; }
-  .hero h1 { font-size: clamp(38px, 5.2vw, 64px); }
-  .hero h1 span { color: var(--blue); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-  .hero-note { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
-  .hero-visual {
-    position: relative; background: var(--white); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
-  }
-  .window-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 14px; color: var(--white); font-size: 13px; font-weight: 600;
-    background: linear-gradient(90deg, #003399 0%, #3A93FF 60%, #4FA3FF 100%);
-  }
-  .window-bar span:last-child { opacity: .8; font-weight: 400; }
-  .hero-field { padding: 24px 22px 22px; }
-  .field-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
-  .field-line {
-    font: 20px/1.5 Consolas, "SFMono-Regular", Menlo, monospace;
-    padding: 13px 15px; border: 2px solid var(--line); border-radius: 10px; background: var(--paper);
-    overflow-wrap: anywhere;
-  }
-  .wrong { color: #B3261E; text-decoration: line-through; text-decoration-thickness: 2px; }
-  .right { color: var(--green); font-weight: 700; }
-  .arrow-line { margin: 10px 0; color: var(--muted); font-size: 14px; }
-  .hero-keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; align-items: center; }
-  .hero-keys .plus { color: var(--muted); font-size: 12px; }
-  .hero-key { padding: 6px 9px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 7px; background: var(--white); font: 600 12px/1 Consolas, monospace; }
-  .hero-note-2 { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
-
-  /* Возможности */
-  .features { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 46px; border-top: 1px solid var(--line); }
-  .feature {
-    display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px;
-    padding: 22px 0; border-bottom: 1px solid var(--line);
-  }
-  .feature-num { font: 600 13px/1 Consolas, monospace; color: var(--blue); padding-top: 4px; }
-  .feature p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
-  .example-chip { display: inline-block; margin-top: 8px; padding: 3px 8px; border-radius: 6px; background: var(--paper-2); font: 13px/1.4 Consolas, monospace; color: var(--ink); }
-
-  /* Демо */
-  .demo-section { background: linear-gradient(180deg, var(--paper) 0%, var(--sky) 100%); }
-  .demo-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
-  .demo-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
-  .demo-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-  .demo-dots { display: inline-flex; gap: 5px; }
-  .demo-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
-  .demo-label { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  .demo-text {
-    min-height: 48px; padding: 12px 14px; border-radius: 10px; background: var(--paper);
-    border: 2px solid var(--line); font: 17px/1.45 inherit; overflow-wrap: anywhere;
-  }
-  .demo-after { border-color: #9CCFAF; background: #F1FAF4; }
-  .demo-after.just-fixed { animation: settle .28s ease-out; }
-  @keyframes settle {
-    from { transform: translateY(4px); opacity: .55; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-  .edits { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
-  .edits li { font-size: 14px; color: var(--ink); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
-  .edits code { background: var(--paper-2); padding: 2px 6px; border-radius: 5px; font: 13px Consolas, monospace; }
-  .edits .why { color: var(--muted); }
-  .demo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
-  .demo-caption { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
-
-  /* Скачать */
-  .download-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
-  .download-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
-  .system { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
-  .system b { color: var(--ink); }
-  .meta { font-size: 13px; color: var(--muted); margin-top: 10px; }
-  .warn { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #FFF4E5; border: 1px solid #EBC98A; font-size: 14px; }
-  .all-builds { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
-  .all-builds summary { cursor: pointer; font-weight: 600; color: var(--blue); }
-  .builds { list-style: none; padding: 0; margin: 14px 0 0; }
-  .builds li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .builds li:last-child { border-bottom: 0; }
-  .builds .small { display: block; color: var(--muted); font-size: 13px; }
-  .support { margin-top: 22px; }
-  .support h3 { font-size: 17px; margin-bottom: 8px; }
-  .support-list { list-style: none; padding: 0; margin: 0; }
-  .support-list li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
-  .support-list li:last-child { border-bottom: 0; }
-  .support-list .small { color: var(--muted); text-align: right; }
-
-  /* Как работает + клавиши */
-  .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 46px; }
-  .steps { list-style: none; padding: 0; margin: 20px 0 0; counter-reset: step; }
-  .steps li { position: relative; padding: 0 0 22px 46px; counter-increment: step; }
-  .steps li::before {
-    content: counter(step); position: absolute; left: 0; top: 0;
-    width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: var(--white);
-    display: grid; place-items: center; font-weight: 700; font-size: 14px;
-  }
-  .steps li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: var(--line); }
-  .steps li:last-child::after { display: none; }
-  .steps b { display: block; margin-bottom: 3px; }
-  .steps span { color: var(--muted); }
-  .keys-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .keys-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 15px; }
-  .keys-table td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .keys-table tr:last-child td { border-bottom: 0; }
-  .keys-table td:first-child { padding-right: 14px; white-space: nowrap; }
-  .keys-table td:last-child { color: var(--muted); }
-
-  /* Приватность */
-  .privacy { background: var(--ink); color: #F1F4F8; }
-  .privacy h2 { color: var(--white); }
-  .privacy .lead { color: #B7C1CE; }
-  .privacy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 34px; }
-  .stat { border-top: 2px solid var(--gold); padding-top: 16px; }
-  .stat strong { display: block; font-size: clamp(28px, 4vw, 42px); line-height: 1; letter-spacing: -.03em; color: var(--white); }
-  .stat span { display: block; margin-top: 8px; color: #B7C1CE; font-size: 15px; }
-  .privacy a { color: var(--gold); }
-
-  /* Вопросы */
-  .faq-list { border-top: 1px solid var(--line); max-width: 860px; }
-  .faq-list details { border-bottom: 1px solid var(--line); padding: 18px 0; }
-  .faq-list summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  .faq-list summary::-webkit-details-marker { display: none; }
-  .faq-list summary::after { content: "+"; color: var(--blue); font-size: 24px; line-height: 1; }
-  .faq-list details[open] summary::after { content: "−"; }
-  .faq-list p { margin: 10px 0 0; color: var(--muted); max-width: 720px; }
-
-  /* Подвал */
-  .site-footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--muted); font-size: 14px; }
-  .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  .footer-links a { color: var(--ink); }
-  .footer-note { margin: 18px 0 0; max-width: 720px; }
-  .season { margin: 18px 0 0; color: var(--green); }
-
-  @media (max-width: 880px) {
-    section { padding: 54px 0; }
-    .hero { padding: 44px 0 54px; }
-    .hero-grid, .demo-wrap, .how-grid { grid-template-columns: 1fr; gap: 32px; }
-    .feature-grid { grid-template-columns: 1fr; }
-    .privacy-grid { grid-template-columns: 1fr; gap: 18px; }
-    .site-nav { gap: 2px 14px; }
-    .site-nav a { font-size: 14px; }
-  }
-  @media (max-width: 560px) {
-    body { font-size: 16px; }
-    .wrap { width: min(100% - 28px, var(--wrapl)); }
-    .header-inner { align-items: flex-start; flex-direction: column; padding: 12px 0; gap: 6px; }
-    .site-header { position: static; }
-    .download-row { align-items: stretch; }
-    .download-row .btn { width: 100%; }
-    .builds li, .support-list li { flex-direction: column; gap: 4px; }
-    .support-list .small { text-align: left; }
-    .hero-actions .btn { width: 100%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { transition: none !important; animation: none !important; }
-  }
-</style>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/xp.css">
 </head>
-<body>
+<body class="">
 <a class="skip" href="#main">К содержанию</a>
-
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Складно — наверх">
-      <span class="brand-mark" aria-hidden="true">☺</span> Складно
-    </a>
+    <a class="brand" href="index.html" aria-label="Складно — на главную"><span class="brand-mark" aria-hidden="true">☺</span> Складно</a>
     <nav class="site-nav" aria-label="Разделы сайта">
-      <a href="#features">Возможности</a>
-      <a href="#demo">Пример</a>
-      <a href="#download">Скачать</a>
-      <a href="#how">Клавиши</a>
-      <a href="#privacy">Приватность</a>
-      <a href="#faq">Вопросы</a>
+      <a href="index.html" aria-current="page">Главная</a> <a href="windows.html">Windows</a> <a href="windows7.html">Win 7</a> <a href="macos.html">macOS</a> <a href="linux.html">Linux</a> <a href="android.html">Android</a> <a href="ios.html">iOS</a>
     </nav>
   </div>
 </header>
-
 <main id="main">
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Версия 2.7 · бесплатно · без регистрации</p>
-        <h1>Текст без опечаток — <span>в любом поле</span> одной кнопкой.</h1>
+        <h1>Текст без опечаток — <span class="accent">в любом поле</span> одной кнопкой.</h1>
         <p class="lead">Складно исправит опечатки и чужую раскладку, расставит запятые и тире, поправит «ё» и добавит уместный смайлик. Работает поверх любой программы на компьютере — и как клавиатура на телефоне.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#download">Скачать для <span id="hero-os">своей системы</span></a>
-          <a class="btn btn-ghost" href="#demo">Посмотреть пример</a>
+        <div class="actions">
+          <a class="btn primary" href="#download">Скачать для <span id="hero-os">своей системы</span></a>
+          <a class="btn ghost" href="#demo">Посмотреть пример</a>
         </div>
         <p class="hero-note">Windows 10/11 и 7 · macOS · Linux · Android · iOS</p>
       </div>
-
-      <div class="hero-visual" aria-label="Пример исправления текста">
-        <div class="window-bar">
-          <span>Складно — проверка текста</span>
-          <span>почти как XP</span>
-        </div>
-        <div class="hero-field">
-          <p class="field-label">Было в поле</p>
-          <div class="field-line"><span class="wrong">ghbdtn rfr ltkf</span></div>
-          <div class="arrow-line">↓ одна кнопка</div>
-          <p class="field-label">Стало</p>
-          <div class="field-line"><span class="right">Привет, как дела?</span></div>
-          <div class="hero-keys" aria-label="Сочетание клавиш">
-            <span class="hero-key">Ctrl</span><span class="plus">+</span>
-            <span class="hero-key">Alt</span><span class="plus">+</span>
-            <span class="hero-key">Shift</span><span class="plus">+</span>
-            <span class="hero-key">Space</span>
-          </div>
-          <p class="hero-note-2">Выделять текст не нужно: обрабатывается всё поле целиком.</p>
-        </div>
-      </div>
+      <div class="hero-visual">
+  <div class="panel window">
+    <div class="window-bar"><span>Складно — проверка текста</span><span class="window-tag">Windows XP style</span></div>
+    <div class="window-body">
+      <p class="field-label">Было в поле</p>
+      <div class="field-line"><span class="badge-old">ghbdtn rfr ltkf</span></div>
+      <div class="arrow-line">↓ одна кнопка</div>
+      <p class="field-label">Стало</p>
+      <div class="field-line"><span class="right">Привет, как дела?</span></div>
+      <div class="hero-keys" aria-label="Сочетание клавиш"><span class="hero-key">Ctrl</span><span class="plus">+</span><span class="hero-key">Alt</span><span class="plus">+</span><span class="hero-key">Shift</span><span class="plus">+</span><span class="hero-key">Space</span></div>
+      <p class="hero-note-2">Выделять текст не нужно: обрабатывается всё поле целиком.</p>
+    </div>
+  </div>
+</div>
     </div>
   </section>
 
-  <section class="features" id="features">
+  <section class="section features" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Что умеет</p>
+      <h2>Не только опечатки</h2>
+      <p class="section-note">Складно бережно правит переписку: спорные случаи оставляет как есть или спрашивает, а не портит текст наугад.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature">
+  <span class="feature-num" aria-hidden="true">01</span>
+  <div>
+    <h3>Опечатки и раскладка</h3>
+    <p>Частотный словарь на 188 700 слов, ML-модель и личный словарь. Чужая раскладка и латинские буквы-двойники исправляются автоматически.</p>
+    <span class="example-chip">ghbdtn → привет · cпасибо → спасибо</span>
+  </div>
+</article>
+<article class="feature">
+  <span class="feature-num" aria-hidden="true">02</span>
+  <div>
+    <h3>Пунктуация и оформление</h3>
+    <p>Запятые перед союзами и после вводных, тире, двоеточие перед перечислением, кавычки-ёлочки, парные скобки, заглавная буква и вопрос в конце.</p>
+    <span class="example-chip">я - дома например яблоки, груши → Я — дома например: яблоки, груши</span>
+  </div>
+</article>
+<article class="feature">
+  <span class="feature-num" aria-hidden="true">03</span>
+  <div>
+    <h3>«Ё» по смыслу и английский</h3>
+    <p>«все будет хорошо» станет «всё будет хорошо», а в английском поправятся заглавная I, сокращения и частые опечатки.</p>
+    <span class="example-chip">все-таки → всё-таки · dont → don't · teh → the</span>
+  </div>
+</article>
+<article class="feature">
+  <span class="feature-num" aria-hidden="true">04</span>
+  <div>
+    <h3>Сокращения и свои замены</h3>
+    <p>«пж» развернётся в «пожалуйста», «спс» — в «спасибо». Свои правила можно дописать в замены.txt, а по желанию — сворачивать слова обратно.</p>
+    <span class="example-chip">пж → пожалуйста · адресс → адрес</span>
+  </div>
+</article>
+<article class="feature">
+  <span class="feature-num" aria-hidden="true">05</span>
+  <div>
+    <h3>Смайлик по делу</h3>
+    <p>Классификатор подбирает смайлик по настроению текста и не ставит сердце в злое сообщение. Можно научить на своих чатах.</p>
+    <span class="example-chip">Спасибо большое! → 🙂</span>
+  </div>
+</article>
+<article class="feature">
+  <span class="feature-num" aria-hidden="true">06</span>
+  <div>
+    <h3>Удобно каждый день</h3>
+    <p>Настраиваемые горячие клавиши, только выделенный текст, предпросмотр «Применить?», история последних правок и значок в трее Windows.</p>
+    <span class="example-chip">история · личный словарь · автозапуск</span>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+
+  <section class="section" id="platforms">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Что умеет</p>
-        <h2>Не только опечатки</h2>
-        <p class="section-note">Складно бережно правит переписку: спорные случаи оставляет как есть или спрашивает, а не портит текст наугад.</p>
+        <p class="eyebrow">Стили и платформы</p>
+        <h2>У каждой ОС — своя страница и свой стиль</h2>
+        <p class="section-note">Главная страница сделана в духе Windows XP Luna. Для каждой системы есть отдельная подстраница: модерн для Windows 10/11, стимпанк для Windows 7, киберпанк для macOS, дизальпанк для Linux, Material для Android и стекло для iOS.</p>
       </div>
-      <div class="feature-grid">
-        <article class="feature">
-          <span class="feature-num" aria-hidden="true">01</span>
-          <div>
-            <h3>Опечатки и раскладка</h3>
-            <p>Частотный словарь на 188 700 слов, ML-модель и личный словарь. Чужая раскладка и латинские буквы-двойники исправляются автоматически.</p>
-            <span class="example-chip">ghbdtn → привет · cпасибо → спасибо</span>
-          </div>
-        </article>
-        <article class="feature">
-          <span class="feature-num" aria-hidden="true">02</span>
-          <div>
-            <h3>Пунктуация и оформление</h3>
-            <p>Запятые перед союзами и после вводных, тире, двоеточие перед перечислением, кавычки-ёлочки, парные скобки, заглавная буква и вопрос в конце.</p>
-            <span class="example-chip">я - дома например яблоки, груши → Я — дома например: яблоки, груши</span>
-          </div>
-        </article>
-        <article class="feature">
-          <span class="feature-num" aria-hidden="true">03</span>
-          <div>
-            <h3>«Ё» по смыслу и английский</h3>
-            <p>«все будет хорошо» станет «всё будет хорошо», а в английском поправятся заглавная I, сокращения и частые опечатки.</p>
-            <span class="example-chip">все-таки → всё-таки · dont → don't · teh → the</span>
-          </div>
-        </article>
-        <article class="feature">
-          <span class="feature-num" aria-hidden="true">04</span>
-          <div>
-            <h3>Сокращения и свои замены</h3>
-            <p>«пж» развернётся в «пожалуйста», «спс» — в «спасибо». Свои правила можно дописать в <code>замены.txt</code>, а по желанию — сворачивать слова обратно.</p>
-            <span class="example-chip">пж → пожалуйста · адресс → адрес</span>
-          </div>
-        </article>
-        <article class="feature">
-          <span class="feature-num" aria-hidden="true">05</span>
-          <div>
-            <h3>Смайлик по делу</h3>
-            <p>Классификатор подбирает смайлик по настроению текста и не ставит сердце в злое сообщение. Можно научить на своих чатах.</p>
-            <span class="example-chip">Спасибо большое! → 🙂</span>
-          </div>
-        </article>
-        <article class="feature">
-          <span class="feature-num" aria-hidden="true">06</span>
-          <div>
-            <h3>Удобно каждый день</h3>
-            <p>Настраиваемые горячие клавиши, только выделенный текст, предпросмотр «Применить?», история последних правок и значок в трее Windows.</p>
-            <span class="example-chip">история · личный словарь · автозапуск</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="demo-section" id="demo">
-    <div class="wrap demo-wrap">
-      <div>
-        <p class="eyebrow">Пример</p>
-        <h2>Как это выглядит</h2>
-        <p class="section-note">Нажми «Исправить пример» — покажем, что Складно сделает с сообщением. Это готовый пример результата; на компьютере программа разбирает твой текст здесь же, на устройстве.</p>
-      </div>
-      <div class="demo-card">
-        <div class="demo-top">
-          <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span id="demo-counter">Пример 1 из 3</span>
-        </div>
-        <p class="demo-label">Было</p>
-        <div class="demo-text" id="demo-before"></div>
-        <div id="demo-result" hidden>
-          <p class="demo-label">Стало</p>
-          <div class="demo-text demo-after" id="demo-after" aria-live="polite"></div>
-          <ul class="edits" id="demo-edits"></ul>
-        </div>
-        <div class="demo-actions">
-          <button class="btn btn-primary" id="demo-run" type="button">Исправить пример <kbd>Ctrl+Alt+Shift+Space</kbd></button>
-          <button class="btn btn-ghost" id="demo-next" type="button">Другой пример</button>
-        </div>
-        <p class="demo-caption">В программе результат вставляется обратно в поле. Не понравилось — <kbd>Ctrl+Z</kbd> в той же программе.</p>
+      <div class="os-grid">
+        <a class="os-card" href="windows.html">
+  <span class="os-card-stripe" aria-hidden="true"></span>
+  <div class="os-card-head">
+    <span class="os-card-name">Windows 10 и 11</span>
+    <span class="os-card-style">Модерн</span>
+  </div>
+  <span class="os-card-desc">Основная сборка для Windows 10 и 11: значок в трее, настраиваемые горячие клавиши, история правок, предпросмотр и личный словарь.</span>
+  <span class="os-card-meta">версия 2.7 · 22,7 МБ · x64</span>
+  <span class="os-card-link">Открыть страницу →</span>
+</a>
+<a class="os-card" href="windows7.html">
+  <span class="os-card-stripe" aria-hidden="true"></span>
+  <div class="os-card-head">
+    <span class="os-card-name">Windows 7 / 8 / 8.1</span>
+    <span class="os-card-style">Стимпанк</span>
+  </div>
+  <span class="os-card-desc">Отдельная сборка для Windows 7 SP1, 8 и 8.1 на Python 3.8 и PyInstaller 5.13: значок в трее тоже работает.</span>
+  <span class="os-card-meta">версия 2.7 · 10,0 МБ · x86_64</span>
+  <span class="os-card-link">Открыть страницу →</span>
+</a>
+<a class="os-card" href="macos.html">
+  <span class="os-card-stripe" aria-hidden="true"></span>
+  <div class="os-card-head">
+    <span class="os-card-name">macOS 12 и новее</span>
+    <span class="os-card-style">Киберпанк</span>
+  </div>
+  <span class="os-card-desc">Универсальное приложение для Intel и Apple Silicon: распаковать, перетащить в «Программы» и запустить через Start.command.</span>
+  <span class="os-card-meta">версия 2.7 · 16,7 МБ · universal2</span>
+  <span class="os-card-link">Открыть страницу →</span>
+</a>
+<a class="os-card" href="linux.html">
+  <span class="os-card-stripe" aria-hidden="true"></span>
+  <div class="os-card-head">
+    <span class="os-card-name">Linux (X11)</span>
+    <span class="os-card-style">Дизальпанк</span>
+  </div>
+  <span class="os-card-desc">Демон с глобальными горячими клавишами для X11: распаковать, chmod +x и запустить в терминале.</span>
+  <span class="os-card-meta">версия 2.7 · 21,5 МБ · x86_64</span>
+  <span class="os-card-link">Открыть страницу →</span>
+</a>
+<a class="os-card" href="android.html">
+  <span class="os-card-stripe" aria-hidden="true"></span>
+  <div class="os-card-head">
+    <span class="os-card-name">Android 4.4+</span>
+    <span class="os-card-style">Модерн · Material</span>
+  </div>
+  <span class="os-card-desc">Клавиатура с кнопкой «Исправить всё»: установить APK, включить в настройках и выбрать «Складно».</span>
+  <span class="os-card-meta">версия 2.7 · 1,8 МБ · arm64-v8a</span>
+  <span class="os-card-link">Открыть страницу →</span>
+</a>
+<a class="os-card" href="ios.html">
+  <span class="os-card-stripe" aria-hidden="true"></span>
+  <div class="os-card-head">
+    <span class="os-card-name">iPhone / iPad</span>
+    <span class="os-card-style">Модерн · Стекло</span>
+  </div>
+  <span class="os-card-desc">Клавиатура для iOS 12.2+: подписать IPA своим Apple ID через Sideloadly или AltStore и добавить клавиатуру.</span>
+  <span class="os-card-meta">версия 2.7 · 1,3 МБ · arm64</span>
+  <span class="os-card-link">Открыть страницу →</span>
+</a>
       </div>
     </div>
   </section>
 
-  <section id="download">
+  <section class="section" id="demo">
+  <div class="wrap demo-wrap">
+    <div>
+      <p class="eyebrow">Пример</p>
+      <h2>Как это выглядит</h2>
+      <p class="section-note">Нажми «Исправить пример» — покажем, что Складно сделает с сообщением. Это готовый пример результата; на устройстве программа разбирает твой текст сама.</p>
+    </div>
+    <div class="demo-card">
+      <div class="demo-top">
+        <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="demo-counter">Пример 1 из 3</span>
+      </div>
+      <p class="demo-label">Было</p>
+      <div class="demo-text" id="demo-before"></div>
+      <div id="demo-result" hidden>
+        <p class="demo-label">Стало</p>
+        <div class="demo-text demo-after" id="demo-after" aria-live="polite"></div>
+        <ul class="edits" id="demo-edits"></ul>
+      </div>
+      <div class="demo-actions">
+        <button class="btn primary" id="demo-run" type="button">Исправить пример <kbd>Ctrl+Alt+Shift+Space</kbd></button>
+        <button class="btn ghost" id="demo-next" type="button">Другой пример</button>
+      </div>
+      <p class="demo-caption">В программе результат вставляется обратно в поле. Не понравилось — <kbd>Ctrl+Z</kbd> в той же программе.</p>
+    </div>
+  </div>
+</section>
+
+
+  <section class="section" id="download">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Скачать</p>
         <h2>Выбери свою систему</h2>
-        <p class="section-note">Страница сама определит, что у тебя за устройство. Если не угадала — открой список всех сборок.</p>
+        <p class="section-note">Страница сама определит, что у тебя за устройство. Если не угадала — открой список всех сборок или загляни на страницу своей ОС.</p>
       </div>
-
       <div class="download-card">
         <div class="download-row">
           <div>
-            <p class="system" id="system">Определяю систему…</p>
-            <div class="meta" id="meta"></div>
-            <div class="warn" id="warn" hidden></div>
+            <p class="system" id="auto-system">Определяю систему…</p>
+            <div class="meta" id="auto-meta"></div>
+            <div class="warn" id="auto-warn" hidden></div>
+            <p style="margin-top:12px"><a id="auto-page" href="windows.html">Открыть страницу для своей ОС →</a></p>
           </div>
-          <a class="btn btn-primary" id="download-btn" href="https://github.com/FilCodeAI/skladno/tree/main/release">Скачать</a>
+          <a class="btn primary" id="auto-btn" href="https://github.com/FilCodeAI/skladno/tree/main/release">Скачать</a>
         </div>
-        <noscript>
-          <p class="warn">Для автозагрузки нужен JavaScript — открытые ссылки на все сборки лежат в <a href="https://github.com/FilCodeAI/skladno/tree/main/release">release/</a>.</p>
-        </noscript>
-
-        <details class="all-builds" id="other">
+        <details class="all-builds">
           <summary>Все сборки и версии</summary>
-          <ul class="builds" id="list"></ul>
+          <ul class="builds" id="auto-list"></ul>
         </details>
-
-        <div class="support">
-          <h3>Требования</h3>
-          <ul class="support-list" id="support"></ul>
-        </div>
       </div>
     </div>
   </section>
 
-  <section id="how">
+  <section class="section" id="how">
     <div class="wrap how-grid">
       <div>
         <p class="eyebrow">Как это работает</p>
@@ -445,7 +251,7 @@
         </ol>
       </div>
       <div class="keys-card">
-        <h2 style="font-size:26px">Горячие клавиши</h2>
+        <h2>Горячие клавиши</h2>
         <p class="section-note" style="margin-top:8px">Windows, macOS и Linux. На Mac вместо Ctrl — ⌃, Alt — ⌥, Shift — ⇧. Сочетания можно поменять в настройках.</p>
         <table class="keys-table">
           <tbody>
@@ -461,60 +267,42 @@
     </div>
   </section>
 
-  <section class="privacy" id="privacy">
-    <div class="wrap">
-      <p class="eyebrow" style="color:var(--gold)">Приватность</p>
-      <h2>Текст остаётся у тебя</h2>
-      <p class="lead">Словарь, правила и модель работают на устройстве. Текст никуда не отправляется — в сеть выходит только проверка обновлений.</p>
-      <div class="privacy-grid">
-        <div class="stat"><strong>188 700</strong><span>слов в частотном словаре рядом с программой</span></div>
-        <div class="stat"><strong>0</strong><span>сетевых запросов с твоим текстом</span></div>
-        <div class="stat"><strong>20</strong><span>последних правок в локальной истории — с кнопкой очистки</span></div>
-      </div>
-      <p class="section-note" style="color:#B7C1CE; margin-top:26px">Логи беты выключены по умолчанию и пишутся только в файл на устройстве. Их можно удалить в любой момент или настроить автоудаление. Подробности — в <a href="https://github.com/FilCodeAI/skladno/blob/main/docs/soglasie-na-sbor-dannyh-beta.md">согласии на логи</a>.</p>
+  <section class="section privacy" id="privacy">
+  <div class="wrap">
+    <p class="eyebrow">Приватность</p>
+    <h2>Текст остаётся у тебя</h2>
+    <p class="lead">Словарь, правила и модель работают на устройстве. Текст никуда не отправляется — в сеть выходит только проверка обновлений.</p>
+    <div class="privacy-grid">
+      <div class="stat"><strong>188 700</strong><span>слов в частотном словаре рядом с программой</span></div>
+      <div class="stat"><strong>0</strong><span>сетевых запросов с твоим текстом</span></div>
+      <div class="stat"><strong>20</strong><span>последних правок в локальной истории — с кнопкой очистки</span></div>
     </div>
-  </section>
+    <p class="section-note" style="margin-top:24px">Логи беты выключены по умолчанию и пишутся только в файл на устройстве. Их можно удалить в любой момент или настроить автоудаление. Подробности — в <a href="https://github.com/FilCodeAI/skladno/blob/main/docs/soglasie-na-sbor-dannyh-beta.md">согласии на логи</a>.</p>
+  </div>
+</section>
 
-  <section id="faq">
+
+  <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Вопросы</p>
         <h2>Коротко о главном</h2>
       </div>
       <div class="faq-list">
-        <details>
-          <summary>Нужна регистрация или интернет?</summary>
-          <p>Нет. Программа бесплатная и работает офлайн: словарь и правила лежат внутри. Интернет нужен только для проверки обновлений — её можно выключить.</p>
-        </details>
-        <details>
-          <summary>Куда уходит текст?</summary>
-          <p>Никуда. Текст обрабатывается на твоём устройстве и возвращается в то же поле. Буфер обмена после правки восстанавливается как был.</p>
-        </details>
-        <details>
-          <summary>Почему Windows или macOS предупреждают при запуске?</summary>
-          <p>Сборки без цифровой подписи: Windows покажет SmartScreen — нажми «Подробнее» → «Выполнить в любом случае». На macOS запусти через <code>Start.command</code> или открой приложение правой кнопкой → «Открыть».</p>
-        </details>
-        <details>
-          <summary>Как включить клавиатуру на Android и iPhone?</summary>
-          <p>На Android установи APK, открой «Складно», включи клавиатуру в настройках и выбери её в списке. На iPhone подпиши IPA своим Apple ID через Sideloadly или AltStore, установи и добавь клавиатуру «Складно» в настройках iOS.</p>
-        </details>
-        <details>
-          <summary>Можно добавить свои слова и правила?</summary>
-          <p>Да. Подтверждённые слова попадают в личный словарь (его можно экспортировать и импортировать), сокращения задаются в <code>sokrashcheniya.txt</code>, свои замены — в <code>замены.txt</code>, а локальную модель можно обучить на своих чатах MAX.</p>
-        </details>
-        <details>
-          <summary>Где исходники и куда писать о проблеме?</summary>
-          <p>В репозитории проекта лежат готовые сборки, список изменений и документы. Баг или идею можно описать в <a href="https://github.com/FilCodeAI/skladno/issues/new/choose">Issues</a>, а вопросы и обсуждения — в <a href="https://github.com/FilCodeAI/skladno/discussions">Discussions</a>.</p>
-        </details>
+        <details><summary>Нужна регистрация или интернет?</summary><p>Нет. Программа бесплатная и работает офлайн: словарь и правила лежат внутри. Интернет нужен только для проверки обновлений — её можно выключить.</p></details>
+<details><summary>Куда уходит текст?</summary><p>Никуда. Текст обрабатывается на твоём устройстве и возвращается в то же поле. Буфер обмена после правки восстанавливается как был.</p></details>
+<details><summary>Почему Windows или macOS предупреждают при запуске?</summary><p>Сборки без цифровой подписи: Windows покажет SmartScreen — нажми «Подробнее» → «Выполнить в любом случае». На macOS запусти через Start.command или открой приложение правой кнопкой → «Открыть».</p></details>
+<details><summary>Как включить клавиатуру на Android и iPhone?</summary><p>На Android установи APK, открой «Складно», включи клавиатуру в настройках и выбери её в списке. На iPhone подпиши IPA своим Apple ID через Sideloadly или AltStore, установи и добавь клавиатуру «Складно» в настройках iOS.</p></details>
+<details><summary>Можно добавить свои слова и правила?</summary><p>Да. Подтверждённые слова попадают в личный словарь (его можно экспортировать и импортировать), сокращения задаются в sokrashcheniya.txt, свои замены — в замены.txt, а локальную модель можно обучить на своих чатах MAX.</p></details>
+<details><summary>Где исходники и куда писать о проблеме?</summary><p>В репозитории проекта лежат готовые сборки, список изменений и документы. Баг или идею можно описать в <a href="https://github.com/FilCodeAI/skladno/issues/new/choose">Issues</a>, а вопросы и обсуждения — в <a href="https://github.com/FilCodeAI/skladno/discussions">Discussions</a>.</p></details>
       </div>
     </div>
   </section>
 </main>
-
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">☺</span> Складно</a>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">☺</span> Складно</a>
       <nav class="footer-links" aria-label="Ссылки">
         <a href="https://github.com/FilCodeAI/skladno">GitHub</a>
         <a href="https://github.com/FilCodeAI/skladno/blob/main/release/release-notes.md">Что нового</a>
@@ -527,269 +315,6 @@
     <p class="season">❄️ В декабре и январе в приложении включается новогоднее оформление — его можно выключить галочкой в настройках.</p>
   </div>
 </footer>
-
-<script>
-// Данные о сборках встроены в страницу: она работает и без сети, и с открытого файла.
-const ЗАПАСНОЙ = {
-  version: "2.7",
-  files: {
-    windows: { version: "2.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno.exe", size: 23753695, min_version: "10.0.17763", arch: "x64" },
-    windows7: { version: "2.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/windows/Skladno-win7.exe", size: 10495164, min_version: "6.1", arch: "x86_64" },
-    macos: { version: "2.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-universal2.zip", size: 17459059, min_version: "12.0", arch: "universal2" },
-    macos_legacy: { version: "2.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/macos/Skladno-macos-10.13.zip", size: 13586299, min_version: "10.13", arch: "universal2" },
-    linux: { version: "2.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/linux/Skladno-linux-x86_64.tar.gz", size: 22501706, min_version: "0", arch: "x86_64" },
-    android: { version: "2.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/android/skladno-2.7.apk", size: 1876127, min_version: "4.4", arch: "arm64-v8a" },
-    ios: { version: "2.7", url: "https://github.com/FilCodeAI/skladno/raw/main/release/ios/Skladno-ios-unsigned.ipa", size: 1364397, min_version: "12.2", arch: "arm64" }
-  },
-  support: {
-    windows: "Windows 10 (сборка 17763) и новее, включая 11",
-    windows7: "Windows 7 SP1, 8, 8.1 — отдельная сборка",
-    macos: "macOS 12 Monterey и новее, Intel и Apple Silicon",
-    macos_legacy: "macOS 10.13 High Sierra — 11 Big Sur",
-    linux: "X11, glibc 2.31 и новее (Ubuntu 20.04+)",
-    android: "Android 4.4 и новее",
-    ios: "iOS 12.2 и новее"
-  }
-};
-
-const ОС_НАЗВАНИЯ = {
-  windows: "Windows", macos: "macOS", linux: "Linux",
-  android: "Android", ios: "iPhone / iPad"
-};
-
-const НАЗВАНИЯ = {
-  windows: "Windows 10 и 11", windows7: "Windows 7 / 8 / 8.1",
-  macos: "macOS 12 и новее", macos_legacy: "macOS 10.13 – 11",
-  linux: "Linux", android: "Android", ios: "iPhone / iPad"
-};
-
-function числа(строка) {
-  return String(строка || "").split(/[._-]/).map(ч => parseInt(ч, 10) || 0).concat([0, 0, 0]).slice(0, 3);
-}
-
-function старше(своя, минимум) {
-  // Сравниваем только известные части: в User-Agent у Windows есть лишь
-  // «10.0», а номер сборки (17763) не сообщается.
-  const a = числа(своя), b = числа(минимум);
-  const глубина = String(своя).split(/[._-]/).length;
-  for (let i = 0; i < Math.min(глубина, 3); i++) {
-    if (a[i] !== b[i]) return a[i] < b[i];
-  }
-  return false;
-}
-
-function размер(байт) {
-  if (!байт) return "";
-  const мб = байт / 1048576;
-  return (мб >= 1 ? мб.toFixed(1) : (байт / 1024).toFixed(0)) + (мб >= 1 ? " МБ" : " КБ");
-}
-
-function определить() {
-  const ua = navigator.userAgent;
-  const платформа = (navigator.userAgentData && navigator.userAgentData.platform) || "";
-
-  if (/iPhone|iPad|iPod/i.test(ua) || платформа === "iOS") {
-    const m = ua.match(/OS (\d+)[_.](\d+)/);
-    return { имя: "ios", версия: m ? `${m[1]}.${m[2]}` : "", подпись: "iPhone / iPad" };
-  }
-  if (/Android/i.test(ua)) {
-    const m = ua.match(/Android (\d+(?:\.\d+)?)/);
-    return { имя: "android", версия: m ? m[1] : "", подпись: "Android" };
-  }
-  if (/Windows/i.test(ua) || платформа === "Windows") {
-    const m = ua.match(/Windows NT (\d+)\.(\d+)/);
-    return { имя: "windows", версия: m ? `${m[1]}.${m[2]}` : "", подпись: "Windows" };
-  }
-  if (/Mac OS X|Macintosh/i.test(ua) || платформа === "macOS") {
-    const m = ua.match(/Mac OS X (\d+)[_.](\d+)(?:[_.](\d+))?/);
-    return { имя: "macos", версия: m ? `${m[1]}.${m[2]}` : "", подпись: "macOS" };
-  }
-  if (/Linux|X11/i.test(ua) || платформа === "Linux") {
-    return { имя: "linux", версия: "", подпись: "Linux" };
-  }
-  return { имя: "", версия: "", подпись: "не определена" };
-}
-
-function выбрать(манифест, система) {
-  const файлы = (манифест && манифест.files) || {};
-  if (система.имя === "windows" && файлы.windows7
-      && система.версия && старше(система.версия, "10.0")) {
-    return { ключ: "windows7", файл: файлы.windows7 };
-  }
-  if (система.имя === "macos" && файлы.macos_legacy
-      && система.версия && старше(система.версия, "12.0")) {
-    return { ключ: "macos_legacy", файл: файлы.macos_legacy };
-  }
-  if (система.имя && файлы[система.имя]) {
-    return { ключ: система.имя, файл: файлы[система.имя] };
-  }
-  const порядок = ["windows", "windows7", "macos", "macos_legacy", "linux", "android", "ios"];
-  for (const ключ of порядок) {
-    if (файлы[ключ]) return { ключ, файл: файлы[ключ] };
-  }
-  return null;
-}
-
-function показать(манифест, система) {
-  const файлы = (манифест && манифест.files) || {};
-  const выбранное = выбрать(манифест, система);
-  const systemLabel = document.getElementById("system");
-  const кнопка = document.getElementById("download-btn");
-  const meta = document.getElementById("meta");
-  const warn = document.getElementById("warn");
-  const heroOs = document.getElementById("hero-os");
-
-  if (heroOs && система.имя) heroOs.textContent = ОС_НАЗВАНИЯ[система.имя] || "своей системы";
-
-  const версия = система.версия ? ` ${система.версия}` : "";
-  systemLabel.innerHTML = система.имя
-    ? `Определили: <b>${ОС_НАЗВАНИЯ[система.имя] || система.имя}${версия}</b>`
-    : "Систему определить не удалось — выбери сборку в списке ниже.";
-
-  if (!выбранное) {
-    кнопка.textContent = "Выбери сборку ниже";
-    кнопка.href = "#other";
-    document.getElementById("other").open = true;
-    return;
-  }
-
-  const { ключ, файл } = выбранное;
-  кнопка.textContent = `Скачать для ${НАЗВАНИЯ[ключ] || ключ}`;
-  кнопка.href = файл.url;
-  meta.textContent = [`Версия ${файл.version || "—"}`, файл.arch, размер(файл.size)]
-    .filter(Boolean).join(" · ");
-
-  if (система.версия && файл.min_version && файл.min_version !== "0"
-      && старше(система.версия, файл.min_version)) {
-    warn.hidden = false;
-    warn.textContent = `Похоже, у тебя ${система.подпись} ${система.версия}, а сборка `
-      + `требует версии ${файл.min_version} или новее. Обнови систему — `
-      + `на старой версии приложение не запустится.`;
-  } else {
-    warn.hidden = true;
-  }
-
-  const список = document.getElementById("list");
-  список.innerHTML = "";
-  for (const [имя, данные] of Object.entries(файлы)) {
-    const li = document.createElement("li");
-    const left = document.createElement("span");
-    left.innerHTML = `${НАЗВАНИЯ[имя] || имя}<span class="small">версия ${данные.version}`
-      + `${данные.min_version && данные.min_version !== "0" ? " · от " + данные.min_version : " · без ограничений"}</span>`;
-    const link = document.createElement("a");
-    link.href = данные.url;
-    link.textContent = "скачать";
-    li.append(left, link);
-    список.appendChild(li);
-  }
-
-  const поддержка = document.getElementById("support");
-  поддержка.innerHTML = "";
-  for (const [имя, текст] of Object.entries((манифест && манифест.support) || {})) {
-    const li = document.createElement("li");
-    const left = document.createElement("span");
-    left.textContent = НАЗВАНИЯ[имя] || имя;
-    const right = document.createElement("span");
-    right.className = "small";
-    right.textContent = текст;
-    li.append(left, right);
-    поддержка.appendChild(li);
-  }
-}
-
-// Интерактивный пример: заранее подготовленные пары «было → стало».
-const ПРИМЕРЫ = [
-  {
-    было: "ghbdtn rfr ltkf",
-    стало: "Привет, как дела?",
-    правки: [
-      ["ghbdtn → привет", "другая раскладка"],
-      ["rfr → как", "другая раскладка"],
-      ["ltkf → дела", "другая раскладка"],
-      ["заглавная и запятая", "оформление"],
-      ["вопросительный знак", "вопрос"]
-    ]
-  },
-  {
-    было: "привет я - дома например яблоки, груши все будет хорошо",
-    стало: "Привет, я — дома например: яблоки, груши всё будет хорошо",
-    правки: [
-      ["привет,", "запятая после приветствия"],
-      ["- → —", "тире"],
-      ["например: яблоки, груши", "двоеточие перед перечислением"],
-      ["все → всё", "буква «ё» по смыслу"]
-    ]
-  },
-  {
-    было: "ghbdtn? я жду тебя в 18 - пж позвони",
-    стало: "Привет? Я жду тебя в 18 — пожалуйста, позвони",
-    правки: [
-      ["ghbdtn → привет", "другая раскладка"],
-      ["- → —", "тире"],
-      ["пж → пожалуйста", "сокращение"],
-      ["я → Я", "заглавная после знака"]
-    ]
-  }
-];
-
-function показатьПример(номер, сАнимацией) {
-  const пример = ПРИМЕРЫ[номер];
-  const before = document.getElementById("demo-before");
-  const result = document.getElementById("demo-result");
-  const after = document.getElementById("demo-after");
-  const edits = document.getElementById("demo-edits");
-  const counter = document.getElementById("demo-counter");
-  const runBtn = document.getElementById("demo-run");
-
-  counter.textContent = `Пример ${номер + 1} из ${ПРИМЕРЫ.length}`;
-  before.textContent = пример.было;
-  result.hidden = false;
-  after.textContent = пример.стало;
-  after.classList.remove("just-fixed");
-  edits.innerHTML = "";
-  for (const [что, почему] of пример.правки) {
-    const li = document.createElement("li");
-    const code = document.createElement("code");
-    code.textContent = что;
-    const why = document.createElement("span");
-    why.className = "why";
-    why.textContent = "— " + почему;
-    li.append(code, why);
-    edits.appendChild(li);
-  }
-  if (сАнимацией && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    void after.offsetWidth;
-    after.classList.add("just-fixed");
-  }
-}
-
-const система = определить();
-показать(ЗАПАСНОЙ, система);
-
-let текущийПример = 0;
-document.getElementById("demo-run").addEventListener("click", () => {
-  показатьПример(текущийПример, true);
-});
-document.getElementById("demo-next").addEventListener("click", () => {
-  текущийПример = (текущийПример + 1) % ПРИМЕРЫ.length;
-  показатьПример(текущийПример, false);
-});
-показатьПример(0, false);
-
-// В Chrome можно уточнить версию Windows 11 по платформе.
-if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-  navigator.userAgentData.getHighEntropyValues(["platformVersion"])
-    .then(данные => {
-      const версия = данные.platformVersion;
-      if (система.имя === "windows" && версия) {
-        const сборка = parseInt(String(версия).split(".")[2] || "0", 10);
-        система.версия = сборка >= 22000 ? "11" : "10";
-        система.подпись = сборка >= 22000 ? "Windows 11" : "Windows 10";
-        показать(ЗАПАСНОЙ, система);
-      }
-    })
-    .catch(() => {});
-}
-</script>
+<script src="assets/app.js"></script>
 </body>
 </html>

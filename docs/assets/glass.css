@@ -1,0 +1,104 @@
+/* Стиль «Модерн · Стекло» — для iOS: светлое матовое стекло и мягкие тени. */
+:root {
+  --bg: #eef3fb;
+  --fg: #16202e;
+  --heading: #101823;
+  --muted: #5b6b80;
+  --accent: #0a84ff;
+  --accent-dark: #0066cc;
+  --good: #178a55;
+  --good-bg: #ecfaf2;
+  --good-border: #9fd9bb;
+  --warn-bg: #fff7e2;
+  --warn-border: #edc977;
+  --warn-fg: #513d00;
+  --old-fg: #c0392b;
+  --old-bg: #fdecea;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-size: 17px;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --display-tracking: -0.035em;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 26px;
+  --radius-sm: 18px;
+  --card: rgba(255, 255, 255, .64);
+  --card-fg: #16202e;
+  --card-border: rgba(255, 255, 255, .72);
+  --shadow: 0 24px 54px -30px rgba(30, 58, 110, .45), 0 1px 2px rgba(16, 24, 35, .05);
+  --alt-bg: rgba(255, 255, 255, .42);
+  --paper-2: rgba(226, 236, 250, .8);
+  --field-bg: rgba(255, 255, 255, .75);
+  --field-border: rgba(160, 180, 210, .55);
+  --field-radius: 16px;
+  --header-bg: rgba(255, 255, 255, .58);
+  --header-fg: #16202e;
+  --header-border: rgba(255, 255, 255, .7);
+  --header-blur: blur(22px) saturate(170%);
+  --header-h: 68px;
+  --nav-link: #3f4f63;
+  --nav-active: #0a84ff;
+  --brand-bg: linear-gradient(135deg, #0a84ff 0%, #64d2ff 100%);
+  --brand-fg: #ffffff;
+  --brand-radius: 13px;
+  --eyebrow: #0a84ff;
+  --badge-bg: rgba(10, 132, 255, .12);
+  --badge-fg: #0066cc;
+  --badge-border: rgba(10, 132, 255, .22);
+  --primary-bg: linear-gradient(135deg, #0a84ff 0%, #0066cc 100%);
+  --primary-fg: #ffffff;
+  --primary-hover: linear-gradient(135deg, #1b8fff 0%, #0a70e0 100%);
+  --primary-shadow: 0 12px 26px -12px rgba(10, 132, 255, .65);
+  --btn-radius: 999px;
+  --btn-size: 16px;
+  --ghost-bg: rgba(255, 255, 255, .55);
+  --ghost-fg: #16202e;
+  --ghost-border: 1px solid rgba(160, 180, 210, .55);
+  --kbd-bg: rgba(226, 236, 250, .85);
+  --kbd-border: rgba(160, 180, 210, .55);
+  --kbd-fg: #16202e;
+  --window-bar-bg: linear-gradient(135deg, rgba(10, 132, 255, .9), rgba(100, 210, 255, .88));
+  --window-bar-fg: #ffffff;
+  --key-bg: rgba(255, 255, 255, .72);
+  --key-border: rgba(160, 180, 210, .55);
+  --key-radius: 10px;
+  --chip-bg: rgba(10, 132, 255, .1);
+  --chip-border: rgba(10, 132, 255, .2);
+  --step-bg: linear-gradient(135deg, #0a84ff, #64d2ff);
+  --step-fg: #ffffff;
+  --privacy-bg: linear-gradient(135deg, #0b1a2e 0%, #12335c 55%, #1b4f8a 100%);
+  --privacy-fg: #eef5ff;
+  --privacy-heading: #ffffff;
+  --privacy-muted: #b9cde6;
+  --privacy-accent: #64d2ff;
+  --footer-bg: transparent;
+  --footer-fg: #5b6b80;
+  --footer-link: #16202e;
+  --footer-border: rgba(255, 255, 255, .7);
+  --season: #178a55;
+  --focus: #ff9f0a;
+}
+
+body {
+  background-color: #eef3fb;
+  background-image:
+    radial-gradient(620px 420px at 84% 2%, rgba(100, 210, 255, .3), transparent 65%),
+    radial-gradient(560px 400px at 2% 22%, rgba(191, 90, 242, .2), transparent 65%),
+    radial-gradient(620px 460px at 55% 84%, rgba(10, 132, 255, .15), transparent 65%),
+    linear-gradient(180deg, #f7faff 0%, #e9f1fc 100%);
+  background-attachment: fixed;
+}
+.site-header { box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 10px 30px -22px rgba(16, 24, 35, .45); }
+.panel, .demo-card, .download-card, .keys-card, .build-card, .os-card {
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+.window { border-radius: 28px; }
+.window-bar { padding: 12px 18px; }
+.field-line { backdrop-filter: blur(8px); }
+.btn.primary:hover { transform: translateY(-1px); }
+.os-card { border-radius: 24px; }
+.os-card:hover { border-color: #0a84ff; }
+.example-chip { border-radius: 999px; padding: 4px 10px; }
+.site-footer { border-top: 1px solid var(--footer-border); }
+.crumbs a { color: #0a84ff; }
+.style-badge { background: rgba(10, 132, 255, .12); border: 1px solid rgba(10, 132, 255, .22); color: #0066cc; }
