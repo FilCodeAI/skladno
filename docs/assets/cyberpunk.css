@@ -131,3 +131,8 @@ h1 {
 .site-footer { border-top: 1px solid var(--footer-border); }
 .crumbs a { color: #00f0ff; }
 .style-badge { background: rgba(255, 43, 214, .14); border: 1px solid rgba(255, 43, 214, .5); color: #ff9be9; }
+.win-controls i {
+  width: 10px; height: 10px; border-radius: 0; background: transparent;
+  border: 1px solid #00f0ff; box-shadow: 0 0 8px rgba(0, 240, 255, .6);
+}
+.win-controls i:last-child { background: #ff2bd6; border-color: #ff2bd6; box-shadow: 0 0 10px rgba(255, 43, 214, .8); }

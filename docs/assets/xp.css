@@ -140,7 +140,13 @@ h1 { color: #0a2a6b; text-shadow: 0 1px 0 #ffffff; }
 .feature-num { color: #0b4fc4; }
 .example-chip { background: #eef3ff; border-color: #c5d6f5; color: #14213d; }
 .os-card { border-top: 3px solid #0b4fc4; }
-.os-card-stripe { display: none; }
+.os-card-stripe { display: block; height: 8px; border-radius: 99px; margin: -4px 0 6px; background: #0b4fc4; }
+.os-card--windows .os-card-stripe { background: linear-gradient(90deg, #2563eb, #7c3aed); }
+.os-card--windows7 .os-card-stripe { background: linear-gradient(90deg, #7a5227, #d6a84f, #7a5227); }
+.os-card--macos .os-card-stripe { background: linear-gradient(90deg, #00f0ff, #ff2bd6); }
+.os-card--linux .os-card-stripe { background: linear-gradient(90deg, #56656b, #d37a3e); }
+.os-card--android .os-card-stripe { background: linear-gradient(90deg, #0e9f6e, #c7f464); }
+.os-card--ios .os-card-stripe { background: linear-gradient(90deg, #0a84ff, #64d2ff); }
 .os-card-meta { font-family: var(--mono); }
 .os-card-link { color: #0b4fc4; }
 
@@ -148,8 +154,30 @@ h1 { color: #0a2a6b; text-shadow: 0 1px 0 #ffffff; }
 .stat strong { text-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
 .privacy .stat { border-top-color: #ffe066; }
 
+.win-controls i {
+  width: 14px; height: 13px; border-radius: 3px; border: 1px solid #052569;
+  background: linear-gradient(180deg, #77bcff 0%, #2477ee 52%, #0b4fc4 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.win-controls i:last-child {
+  background: linear-gradient(180deg, #ff9282 0%, #e04a38 52%, #b3281c 100%);
+  border-color: #6d160f;
+}
+.window-bar::after {
+  content: ""; width: 10px; height: 10px; margin-left: 1px;
+  border-radius: 2px; border: 1px solid rgba(255, 255, 255, .55);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, .05));
+}
 .site-footer { border-top: 2px solid #06236e; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); }
-.site-footer .brand-mark { border: 1px solid #9b6200; }
+.site-footer .brand {
+  background: linear-gradient(180deg, #77da77 0%, #35a835 45%, #1c7e1c 100%);
+  border: 1px solid #0a520a; border-radius: 0 14px 14px 0;
+  padding: 8px 18px 8px 12px; margin-left: -12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 3px rgba(0, 0, 0, .35);
+  font-style: italic; color: #ffffff; text-shadow: 1px 1px 1px #0a4a0a;
+}
+.site-footer .brand:hover { color: #ffffff; }
+.site-footer .brand-mark { background: transparent; border: none; box-shadow: none; color: #ffffff; width: auto; height: auto; font-size: 20px; }
 .site-footer a:hover { color: #ffe066; }
 
 /* Подстраницы, если на них открыть XP-тему */

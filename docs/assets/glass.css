@@ -102,3 +102,5 @@ body {
 .site-footer { border-top: 1px solid var(--footer-border); }
 .crumbs a { color: #0a84ff; }
 .style-badge { background: rgba(10, 132, 255, .12); border: 1px solid rgba(10, 132, 255, .22); color: #0066cc; }
+.win-controls i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .65); }
+.win-controls i:last-child { background: rgba(10, 132, 255, .75); }

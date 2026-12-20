@@ -106,3 +106,6 @@ body {
 .site-footer { border-top: 1px solid var(--footer-border); }
 .crumbs a { color: #0e9f6e; }
 .style-badge { background: #e4f7ee; border: 1px solid rgba(14, 159, 110, .25); color: #0a7a54; }
+.win-controls i { width: 12px; height: 12px; border-radius: 50%; background: #c7f464; }
+.win-controls i:nth-child(2) { background: #93c5fd; }
+.win-controls i:last-child { background: #fda4af; }

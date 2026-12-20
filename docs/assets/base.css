@@ -152,7 +152,10 @@ kbd {
   background: var(--window-bar-bg, var(--accent, #103cbf));
   color: var(--window-bar-fg, #fff);
 }
+.window-bar > span:first-child { margin-right: auto; }
 .window-tag { font-weight: 500; opacity: .8; }
+.win-controls { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; margin-left: 4px; }
+.win-controls i { display: block; width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, .35); }
 .window-body, .panel-body { padding: var(--panel-pad, 22px); }
 .field-label {
   font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
